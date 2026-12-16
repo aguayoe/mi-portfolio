@@ -1,33 +1,49 @@
-// Hero knowledge graph: lazy-loaded three.js renderer via 3d-force-graph, with the
-// accessible text list served as static HTML by Graph.astro. If WebGL or the
-// network is unavailable (or Save-Data is on), the figure stays as text only.
+// Hero knowledge graph: a lightweight pseudo-3D canvas renderer (no three.js).
+// Deterministic force layout in 3D, slow rotation with perspective projection on a
+// 2D canvas, depth-faded edges, labels and neighbour highlighting. The accessible
+// relation list is rendered as static HTML by Graph.astro.
 
 type NodeType = 'person' | 'project' | 'pub' | 'org' | 'skill';
 
-interface KNode {
+interface PayloadNode {
   id: string;
   type: NodeType;
   label: string;
   short?: string;
   desc: string;
   href?: string;
-  x?: number;
-  y?: number;
-  z?: number;
 }
 
-interface KLink {
-  source: string | KNode;
-  target: string | KNode;
+interface PayloadLink {
+  source: string;
+  target: string;
   pred: string;
 }
 
 interface Payload {
-  nodes: KNode[];
-  links: KLink[];
-  weights: Record<NodeType, number>;
+  nodes: PayloadNode[];
+  links: PayloadLink[];
   types: Record<string, string>;
   goSection: string;
+}
+
+interface GNode extends PayloadNode {
+  x: number;
+  y: number;
+  z: number;
+  vx: number;
+  vy: number;
+  vz: number;
+  px: number;
+  py: number;
+  pz: number;
+  ps: number;
+}
+
+interface GLink {
+  s: GNode;
+  t: GNode;
+  pred: string;
 }
 
 const COLORS: Record<NodeType, string> = {
@@ -37,18 +53,109 @@ const COLORS: Record<NodeType, string> = {
   org: '#a7f3d0',
   skill: '#fbbf24',
 };
+const RADIUS: Record<NodeType, number> = { person: 11, project: 8.5, pub: 7.5, org: 6, skill: 5 };
+const ALWAYS_LABEL = new Set<NodeType>(['person', 'project', 'pub']);
+const BG = '#0b1220';
+const TEXT = '#e6eef3';
+const MUTED = '#a8b3bf';
+const ACCENT = '#22d3ee';
 
-function rgba(hex: string, alpha: number): string {
-  const n = parseInt(hex.slice(1), 16);
-  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${alpha})`;
+function layout(nodes: GNode[], links: GLink[], centerId: string): void {
+  // Seeded PRNG so the layout is identical on every load.
+  let seed = 11;
+  const rnd = () => {
+    seed = (seed * 16807) % 2147483647;
+    return seed / 2147483647;
+  };
+  for (const n of nodes) {
+    n.x = (rnd() - 0.5) * 200;
+    n.y = (rnd() - 0.5) * 200;
+    n.z = (rnd() - 0.5) * 200;
+    n.vx = n.vy = n.vz = 0;
+  }
+  const center = nodes.find((n) => n.id === centerId);
+  const STEPS = 420;
+  for (let it = 0; it < STEPS; it++) {
+    const alpha = 1 - it / STEPS;
+    for (let a = 0; a < nodes.length; a++) {
+      for (let b = a + 1; b < nodes.length; b++) {
+        const A = nodes[a];
+        const B = nodes[b];
+        let dx = A.x - B.x;
+        let dy = A.y - B.y;
+        let dz = A.z - B.z;
+        const d2 = dx * dx + dy * dy + dz * dz + 0.01;
+        const d = Math.sqrt(d2);
+        const f = (1100 / d2) * alpha;
+        dx /= d;
+        dy /= d;
+        dz /= d;
+        A.vx += dx * f;
+        A.vy += dy * f;
+        A.vz += dz * f;
+        B.vx -= dx * f;
+        B.vy -= dy * f;
+        B.vz -= dz * f;
+      }
+    }
+    for (const { s: A, t: B } of links) {
+      let dx = B.x - A.x;
+      let dy = B.y - A.y;
+      let dz = B.z - A.z;
+      const d = Math.sqrt(dx * dx + dy * dy + dz * dz) + 0.01;
+      const f = (d - 62) * 0.03 * alpha;
+      dx /= d;
+      dy /= d;
+      dz /= d;
+      A.vx += dx * f;
+      A.vy += dy * f;
+      A.vz += dz * f;
+      B.vx -= dx * f;
+      B.vy -= dy * f;
+      B.vz -= dz * f;
+    }
+    for (const n of nodes) {
+      n.vx -= n.x * 0.004;
+      n.vy -= n.y * 0.004;
+      n.vz -= n.z * 0.004;
+      n.x += n.vx;
+      n.y += n.vy;
+      n.z += n.vz;
+      n.vx *= 0.6;
+      n.vy *= 0.6;
+      n.vz *= 0.6;
+    }
+    if (center) center.x = center.y = center.z = 0;
+  }
+  // Normalise to the unit sphere so fitting only depends on the canvas size.
+  const R = Math.max(...nodes.map((n) => Math.hypot(n.x, n.y, n.z))) || 1;
+  for (const n of nodes) {
+    n.x /= R;
+    n.y /= R;
+    n.z /= R;
+  }
 }
 
 export function initKnowledgeGraph(): void {
   const dataEl = document.getElementById('kg-data');
-  const host = document.getElementById('kg-graph');
-  if (!dataEl || !host) return;
+  const canvas = document.getElementById('kg-graph') as HTMLCanvasElement | null;
+  if (!dataEl || !canvas || typeof canvas.getContext !== 'function') return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
 
   const payload = JSON.parse(dataEl.textContent || '{}') as Payload;
+  const nodes: GNode[] = payload.nodes.map((n) => ({ ...n, x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, px: 0, py: 0, pz: 0, ps: 1 }));
+  const byId = new Map(nodes.map((n) => [n.id, n]));
+  const links: GLink[] = payload.links
+    .map((l) => ({ s: byId.get(l.source)!, t: byId.get(l.target)!, pred: l.pred }))
+    .filter((l) => l.s && l.t);
+  const neighbors = new Map<string, Set<string>>(nodes.map((n) => [n.id, new Set<string>()]));
+  for (const l of links) {
+    neighbors.get(l.s.id)!.add(l.t.id);
+    neighbors.get(l.t.id)!.add(l.s.id);
+  }
+  layout(nodes, links, 'elena');
+
   const panel = document.getElementById('kg-panel') as HTMLElement | null;
   const typeEl = document.getElementById('kg-type');
   const titleEl = document.getElementById('kg-title');
@@ -56,86 +163,167 @@ export function initKnowledgeGraph(): void {
   const relEl = document.getElementById('kg-rel');
   const linkEl = document.getElementById('kg-link') as HTMLAnchorElement | null;
   const closeBtn = document.getElementById('kg-close');
-  const hint = document.getElementById('kg-hint');
   const filterButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-kg-filter]'));
 
-  const byId = new Map(payload.nodes.map((n) => [n.id, n]));
-  const neighbors = new Map<string, Set<string>>(payload.nodes.map((n) => [n.id, new Set()]));
-  for (const l of payload.links) {
-    const s = typeof l.source === 'string' ? l.source : l.source.id;
-    const t = typeof l.target === 'string' ? l.target : l.target.id;
-    neighbors.get(s)?.add(t);
-    neighbors.get(t)?.add(s);
-  }
+  const reducedQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const bodyFont = getComputedStyle(document.body).fontFamily || 'system-ui, sans-serif';
+  const monoFont = '"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace';
 
-  let graph: any = null;
-  let selected: KNode | null = null;
-  let hovered: KNode | null = null;
+  let W = 0;
+  let H = 0;
+  let S = 0;
+  let dpr = 1;
+  let rotY = 0.6;
+  let rotX = -0.22;
+  let hover: GNode | null = null;
+  let selected: GNode | null = null;
   let filter: NodeType | null = null;
-  let loadStarted = false;
-  const prefersReduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let dragging = false;
+  let moved = 0;
+  let lastX = 0;
+  let lastY = 0;
+  let visible = true;
+  let rafId = 0;
 
-  const focusNode = () => selected || hovered;
-
-  function matches(n: KNode): boolean {
+  const label = (n: GNode) => n.short || n.label;
+  const focusNode = () => selected || hover;
+  const isActive = (n: GNode) => {
     const f = focusNode();
-    if (f) return n.id === f.id || !!neighbors.get(f.id)?.has(n.id);
+    if (f) return n === f || neighbors.get(f.id)!.has(n.id);
     if (filter) return n.type === filter || n.type === 'person';
     return true;
+  };
+
+  function resize(): void {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = canvas!.clientWidth;
+    H = canvas!.clientHeight;
+    canvas!.width = Math.round(W * dpr);
+    canvas!.height = Math.round(H * dpr);
+    // Fit: the unit sphere (plus perspective growth and label room) stays inside the canvas.
+    S = Math.max(40, Math.min(W * 0.39, H * 0.42));
   }
 
-  function linkActive(l: KLink): boolean {
+  function project(n: GNode): void {
+    const cy = Math.cos(rotY);
+    const sy = Math.sin(rotY);
+    const cx = Math.cos(rotX);
+    const sx = Math.sin(rotX);
+    const x = n.x * cy - n.z * sy;
+    let z = n.x * sy + n.z * cy;
+    const y = n.y * cx - z * sx;
+    z = n.y * sx + z * cx;
+    const persp = 3.2 / (3.2 + z);
+    n.px = W / 2 + x * S * persp;
+    n.py = H / 2 + y * S * persp;
+    n.pz = z;
+    n.ps = persp;
+  }
+
+  function haloText(text: string, x: number, y: number, color: string): void {
+    ctx!.lineWidth = 4;
+    ctx!.lineJoin = 'round';
+    ctx!.strokeStyle = BG;
+    ctx!.strokeText(text, x, y);
+    ctx!.fillStyle = color;
+    ctx!.fillText(text, x, y);
+  }
+
+  function draw(): void {
+    ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx!.clearRect(0, 0, W, H);
+    nodes.forEach(project);
     const f = focusNode();
-    if (f) return l.source === f || l.target === f;
-    if (filter) return matches(l.source as KNode) && matches(l.target as KNode);
-    return true;
-  }
+    const emphasis = !!(f || filter);
 
-  function refreshLabels(): void {
-    for (const n of payload.nodes) {
-      const el = (n as Node3D).__labelEl;
-      if (el) el.style.opacity = matches(n) ? '1' : '0.25';
+    // Edges, depth-faded: nearer edges are brighter.
+    for (const l of links) {
+      const on = f ? l.s === f || l.t === f : filter ? isActive(l.s) && isActive(l.t) : true;
+      const depth = 0.5 + 0.5 * (1 - (l.s.pz + l.t.pz + 2) / 4);
+      ctx!.strokeStyle = on && emphasis ? ACCENT : MUTED;
+      ctx!.globalAlpha = (on ? (emphasis ? 0.95 : 0.55) : 0.1) * depth;
+      ctx!.lineWidth = on && emphasis ? 1.6 : 1;
+      ctx!.beginPath();
+      ctx!.moveTo(l.s.px, l.s.py);
+      ctx!.lineTo(l.t.px, l.t.py);
+      ctx!.stroke();
     }
+
+    // Nodes, back to front, with a soft glow and a light rim.
+    const order = [...nodes].sort((a, b) => b.pz - a.pz);
+    for (const n of order) {
+      const act = isActive(n);
+      const r = RADIUS[n.type] * n.ps * (n === f ? 1.3 : 1);
+      ctx!.globalAlpha = act ? 1 : 0.18;
+      if (act) {
+        ctx!.shadowColor = COLORS[n.type];
+        ctx!.shadowBlur = n === f ? 18 : 8;
+      }
+      ctx!.fillStyle = COLORS[n.type];
+      ctx!.beginPath();
+      ctx!.arc(n.px, n.py, r, 0, Math.PI * 2);
+      ctx!.fill();
+      ctx!.shadowBlur = 0;
+      if (n === selected) {
+        ctx!.lineWidth = 2;
+        ctx!.strokeStyle = TEXT;
+        ctx!.beginPath();
+        ctx!.arc(n.px, n.py, r + 4, 0, Math.PI * 2);
+        ctx!.stroke();
+      }
+    }
+
+    // Node labels.
+    ctx!.font = `500 12.5px ${bodyFont}`;
+    ctx!.textBaseline = 'middle';
+    ctx!.textAlign = 'start';
+    for (const n of order) {
+      const act = isActive(n);
+      if (!act || !(ALWAYS_LABEL.has(n.type) || f || filter)) continue;
+      ctx!.globalAlpha = n.pz > 0.55 && !f ? 0.55 : 1;
+      haloText(label(n), n.px + RADIUS[n.type] * n.ps + 6, n.py, TEXT);
+    }
+
+    // Predicates on the focused node's edges.
+    if (f) {
+      ctx!.font = `11px ${monoFont}`;
+      ctx!.textAlign = 'center';
+      ctx!.globalAlpha = 1;
+      for (const l of links) {
+        if (l.s !== f && l.t !== f) continue;
+        haloText(l.pred, (l.s.px + l.t.px) / 2, (l.s.py + l.t.py) / 2, MUTED);
+      }
+      ctx!.textAlign = 'start';
+    }
+    ctx!.globalAlpha = 1;
   }
 
-  type Node3D = KNode & { __labelEl?: HTMLElement };
-  // Permanent labels: Elena + the three projects (publication/tech nodes keep hover tooltips to avoid clutter).
-  const hasPermanentLabel = (n: KNode) => n.type === 'person' || n.type === 'project';
-
-  function refreshStyles(): void {
-    if (!graph) return;
-    refreshLabels();
-    const dimmed = !!(focusNode() || filter);
-    graph.nodeColor((n: KNode) => (matches(n) ? COLORS[n.type] : rgba(COLORS[n.type], 0.22)));
-    graph.linkColor((l: KLink) => {
-      if (!dimmed) return '#cbd5e1';
-      return linkActive(l) ? '#22d3ee' : 'rgba(148,163,184,0.45)';
-    });
-    // Width > 0 renders cylinders: radius = width/2 in world units (node radius is ~8.5-12.6).
-    graph.linkWidth((l: KLink) => (dimmed ? (linkActive(l) ? 3.5 : 1.2) : 2));
-    graph.linkDirectionalArrowColor((l: KLink) => {
-      if (!dimmed) return 'rgba(203,213,225,0.4)';
-      return linkActive(l) ? 'rgba(34,211,238,0.45)' : 'rgba(148,163,184,0.15)';
-    });
+  function hit(x: number, y: number): GNode | null {
+    let best: GNode | null = null;
+    let bd = Infinity;
+    for (const n of nodes) {
+      const d = Math.hypot(n.px - x, n.py - y);
+      if (d < RADIUS[n.type] * n.ps + 8 && (d < bd || (best && n.pz < best.pz && d < bd + 4))) {
+        best = n;
+        bd = d;
+      }
+    }
+    return best;
   }
 
-  function relationsOf(n: KNode) {
-    return payload.links
-      .filter((l) => l.source === n.id || l.target === n.id)
-      .map((l) => {
-        const out = l.source === n.id;
-        const otherId = out ? (l.target as string) : (l.source as string);
-        return { pred: l.pred, out, other: byId.get(otherId) };
-      })
-      .filter((r) => r.other);
+  function relationsOf(n: GNode) {
+    return links
+      .filter((l) => l.s === n || l.t === n)
+      .map((l) => (l.s === n ? { pred: l.pred, other: l.t, out: true } : { pred: l.pred, other: l.s, out: false }));
   }
 
-  function renderPanel(n: KNode | null): void {
+  function renderPanel(): void {
     if (!panel) return;
-    if (!n) {
+    if (!selected) {
       panel.hidden = true;
       return;
     }
+    const n = selected;
     panel.hidden = false;
     if (typeEl) typeEl.textContent = payload.types[n.type] ?? n.type;
     if (titleEl) titleEl.textContent = n.label;
@@ -144,160 +332,116 @@ export function initKnowledgeGraph(): void {
       relEl.replaceChildren(
         ...relationsOf(n).map((r) => {
           const li = document.createElement('li');
-          li.textContent = r.out ? `${r.pred} → ${r.other!.label}` : `${r.other!.label} → ${r.pred}`;
+          li.textContent = r.out ? `${r.pred} → ${r.other.label}` : `${r.other.label} → ${r.pred}`;
           return li;
         }),
       );
     }
     if (linkEl) {
+      linkEl.hidden = !n.href;
       if (n.href) {
-        linkEl.hidden = false;
         linkEl.href = n.href;
         linkEl.textContent = payload.goSection;
-      } else {
-        linkEl.hidden = true;
       }
     }
   }
 
-  function select(n: KNode | null): void {
+  function select(n: GNode | null): void {
     selected = n;
-    renderPanel(selected);
-    refreshStyles();
-    if (graph && n && typeof n.x === 'number') {
-      const d = 90;
-      const r = 1 + d / Math.max(1, Math.hypot(n.x, n.y ?? 0, n.z ?? 0));
-      graph.cameraPosition(
-        { x: n.x * r, y: (n.y ?? 0) * r, z: (n.z ?? 0) * r },
-        n,
-        prefersReduced() ? 0 : 700,
-      );
-    }
+    renderPanel();
+    draw();
   }
+
+  const animated = () => !reducedQuery.matches;
+
+  canvas.addEventListener('pointerdown', (e) => {
+    dragging = true;
+    moved = 0;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    canvas.setPointerCapture(e.pointerId);
+    canvas.style.cursor = 'grabbing';
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    const rect = canvas.getBoundingClientRect();
+    if (dragging) {
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      moved += Math.abs(dx) + Math.abs(dy);
+      rotY += dx * 0.008;
+      rotX = Math.max(-1.2, Math.min(1.2, rotX + dy * 0.006));
+      lastX = e.clientX;
+      lastY = e.clientY;
+    } else {
+      hover = hit(e.clientX - rect.left, e.clientY - rect.top);
+      canvas.style.cursor = hover ? 'pointer' : 'grab';
+    }
+    if (!animated()) draw();
+  });
+  canvas.addEventListener('pointerup', (e) => {
+    dragging = false;
+    canvas.style.cursor = 'grab';
+    if (moved < 5) {
+      const rect = canvas.getBoundingClientRect();
+      const n = hit(e.clientX - rect.left, e.clientY - rect.top);
+      select(n && n !== selected ? n : null);
+    } else if (!animated()) draw();
+  });
+  canvas.addEventListener('pointerleave', () => {
+    hover = null;
+    if (!animated()) draw();
+  });
+  canvas.addEventListener('keydown', (e) => {
+    const step: Record<string, () => void> = {
+      ArrowLeft: () => (rotY -= 0.15),
+      ArrowRight: () => (rotY += 0.15),
+      ArrowUp: () => (rotX = Math.max(-1.2, rotX - 0.12)),
+      ArrowDown: () => (rotX = Math.min(1.2, rotX + 0.12)),
+      Escape: () => select(null),
+    };
+    const action = step[e.key];
+    if (!action) return;
+    e.preventDefault();
+    action();
+    draw();
+  });
 
   filterButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
-      const key = btn.dataset.kgFilter || null;
-      filter = (key as NodeType | null) || null;
+      filter = (btn.dataset.kgFilter as NodeType) || null;
       filterButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
       select(null);
     });
   });
+  closeBtn?.addEventListener('click', () => {
+    select(null);
+    canvas.focus();
+  });
 
-  closeBtn?.addEventListener('click', () => select(null));
-
-  function markUnavailable(): void {
-    host!.dataset.unavailable = 'true';
-    if (hint) hint.textContent = host!.dataset.msgUnavailable || '';
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(() => {
+      resize();
+      draw();
+    }).observe(canvas);
+  }
+  if (typeof IntersectionObserver !== 'undefined') {
+    new IntersectionObserver((entries) => {
+      visible = entries.some((e) => e.isIntersecting);
+    }).observe(canvas);
   }
 
-  function load(): void {
-    if (loadStarted || graph) return;
-    loadStarted = true;
-
-    const connection = (navigator as any).connection;
-    if (connection?.saveData) {
-      markUnavailable();
-      return;
+  function loop(): void {
+    if (visible && animated()) {
+      if (!dragging && !hover && !selected) rotY += 0.0022;
+      draw();
     }
-    const probe = document.createElement('canvas');
-    if (!(probe.getContext('webgl2') || probe.getContext('webgl'))) {
-      markUnavailable();
-      return;
-    }
-
-    Promise.all([
-      import('3d-force-graph'),
-      import('three/addons/renderers/CSS2DRenderer.js'),
-    ])
-      .then(([fgMod, css2dMod]) => {
-        const reduced = prefersReduced();
-        // v1.80 API: new ForceGraph3D(element, configOptions)
-        const Ctor = (fgMod as any).default as new (el: HTMLElement, cfg?: Record<string, unknown>) => any;
-        const { CSS2DRenderer, CSS2DObject } = css2dMod as any;
-        const g = new Ctor(host!, {
-          controlType: 'orbit',
-          rendererConfig: { antialias: true, alpha: true },
-          extraRenderers: [new CSS2DRenderer()],
-        });
-        graph = g;
-
-        g.width(host!.clientWidth || 600)
-          .height(host!.clientHeight || 480)
-          .backgroundColor('rgba(0,0,0,0)')
-          .showNavInfo(false)
-          .graphData(payload)
-          .nodeVal((n: KNode) => payload.weights[n.type] ?? 4)
-          .nodeRelSize(5)
-          .nodeResolution(12)
-          .nodeOpacity(1)
-          .nodeLabel((n: KNode) => n.label)
-          .nodeColor((n: KNode) => (matches(n) ? COLORS[n.type] : rgba(COLORS[n.type], 0.22)))
-          .nodeThreeObjectExtend(true)
-          .nodeThreeObject((n: Node3D) => {
-            if (!hasPermanentLabel(n)) return null;
-            const el = document.createElement('div');
-            el.className = `kg3d-label ${n.type === 'project' ? 'kg3d-label--below' : 'kg3d-label--above'}`;
-            const span = document.createElement('span');
-            span.textContent = n.short ?? n.label;
-            el.appendChild(span);
-            n.__labelEl = el;
-            return new CSS2DObject(el);
-          })
-          .linkColor(() => '#cbd5e1')
-          .linkWidth(() => 2)
-          .linkOpacity(1)
-          .linkLabel((l: KLink) => l.pred)
-          .linkDirectionalArrowLength(6)
-          .linkDirectionalArrowRelPos(0.62)
-          .linkDirectionalArrowColor(() => 'rgba(203,213,225,0.4)')
-          .linkResolution(6)
-          .enableNodeDrag(false)
-          .warmupTicks(reduced ? 80 : 40)
-          .cooldownTicks(reduced ? 0 : 90)
-          .cooldownTime(reduced ? 0 : 3000)
-          .onNodeHover((node: KNode | null) => {
-            host!.style.cursor = node ? 'pointer' : 'grab';
-            if ((hovered?.id ?? null) !== (node?.id ?? null)) {
-              hovered = node || null;
-              refreshStyles();
-            }
-          })
-          .onNodeClick((node: KNode) => select(node === selected ? null : node))
-          .onBackgroundClick(() => select(null));
-
-        let fitted = false;
-        const fit = () => {
-          if (fitted) return;
-          fitted = true;
-          g.zoomToFit(reduced ? 0 : 500, 28);
-        };
-        g.onEngineStop(fit);
-        window.setTimeout(fit, 1200);
-
-        if (typeof ResizeObserver !== 'undefined') {
-          new ResizeObserver(() => {
-            const w = host!.clientWidth;
-            const h = host!.clientHeight;
-            if (w > 0 && h > 0) g.width(w).height(h);
-          }).observe(host!);
-        }
-      })
-      .catch(() => markUnavailable());
+    rafId = requestAnimationFrame(loop);
   }
 
-  if (typeof IntersectionObserver === 'undefined') {
-    load();
-  } else {
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          io.disconnect();
-          load();
-        }
-      },
-      { rootMargin: '200px' },
-    );
-    io.observe(host);
-  }
+  resize();
+  draw();
+  cancelAnimationFrame(rafId);
+  rafId = requestAnimationFrame(loop);
+  // Fonts may finish loading after the first frame; redraw labels with the final font.
+  document.fonts?.ready.then(() => draw());
 }
