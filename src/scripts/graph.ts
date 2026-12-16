@@ -184,6 +184,9 @@ export function initKnowledgeGraph(): void {
   let lastY = 0;
   let visible = true;
   let rafId = 0;
+  let autoRot = true;
+  let targetRotY: number | null = null;
+  let targetRotX: number | null = null;
 
   const label = (n: GNode) => n.short || n.label;
   const focusNode = () => selected || hover;
@@ -391,6 +394,13 @@ export function initKnowledgeGraph(): void {
     } else {
       hover = hit(e.clientX - rect.left, e.clientY - rect.top);
       canvas.style.cursor = hover ? 'pointer' : 'grab';
+      // While the pointer is over the canvas the graph stops spinning on its own and
+      // turns gently towards it (dead zone in the centre to avoid jitter).
+      const nx = (e.clientX - rect.left) / rect.width - 0.5;
+      const ny = (e.clientY - rect.top) / rect.height - 0.5;
+      autoRot = false;
+      targetRotY = rotY + (Math.abs(nx) > 0.06 ? nx * 0.9 : 0);
+      targetRotX = Math.max(-1.2, Math.min(1.2, rotX + (Math.abs(ny) > 0.06 ? ny * 0.6 : 0)));
     }
     if (!animated()) draw();
   });
@@ -405,6 +415,9 @@ export function initKnowledgeGraph(): void {
   });
   canvas.addEventListener('pointerleave', () => {
     hover = null;
+    autoRot = true;
+    targetRotY = null;
+    targetRotX = null;
     if (!animated()) draw();
   });
   canvas.addEventListener('keydown', (e) => {
@@ -448,7 +461,15 @@ export function initKnowledgeGraph(): void {
 
   function loop(): void {
     if (visible && animated()) {
-      if (!dragging && !hover && !selected) rotY += 0.0022;
+      if (dragging) {
+        // rotation is driven by the pointer move handler
+      } else if (autoRot) {
+        if (!selected && !hover) rotY += 0.0022;
+        if (targetRotY !== null) targetRotY += 0.0022;
+      } else if (targetRotY !== null && targetRotX !== null) {
+        rotY += (targetRotY - rotY) * 0.06;
+        rotX += (targetRotX - rotX) * 0.06;
+      }
       draw();
     }
     rafId = requestAnimationFrame(loop);

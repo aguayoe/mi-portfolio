@@ -25,7 +25,7 @@ export const es = {
     text: 'Soy técnico I+D en el Centro de Ciencias Humanas y Sociales (CCHS-CSIC), donde trabajo en la transformación de recursos de conocimiento hacia entornos más abiertos e interoperables. Me interesa el desarrollo de soluciones reproducibles, el uso de estándares/ontologías y la integración de herramientas de datos y lenguaje natural para facilitar el acceso a conocimiento científico.',
     skillsTitle: 'Competencias',
     skillsLabel: 'Competencias',
-    skills: ['Datos FAIR', 'Ingeniería de ontologías', 'Modelado semántico y ontologías', 'Interoperabilidad', 'Integración de datos / ETL', 'Infraestructuras de Datos Espaciales (IDE)', 'Reproducibilidad y documentación', 'Análisis de datos', 'Humanidades Digitales', 'RAG'],
+    skills: ['Datos FAIR', 'Ingeniería de ontologías', 'Modelado semántico y ontologías', 'Interoperabilidad', 'Integración de datos / ETL', 'Infraestructuras de Datos Espaciales (IDE)', 'Análisis de datos', 'Humanidades Digitales', 'RAG'],
     languagesTitle: 'Desarrollo',
     languagesLabel: 'Desarrollo',
     languages: ['R', 'Python', 'SQL', 'Bash', 'Docker', 'SPARQL', 'OWL/RDF (Turtle)', 'Git', 'Linux', 'LangChain', 'LangGraph', 'Flask', 'Streamlit'],
@@ -60,7 +60,6 @@ export const es = {
       },
       {
         name: 'Ontología del objeto arqueológico',
-        icon: 'amphora',
         desc: 'Generación de una ontología OWL del objeto arqueológico guiada por LLMs a partir de preguntas de competencia, alineada con CIDOC-CRM/CRMarchaeo, PROV-O, GeoSPARQL y OWL-Time.',
         org: 'CCHS-CSIC',
         tech: 'OWL · RDF · CIDOC-CRM · LLMs',
@@ -214,7 +213,7 @@ export const es = {
   },
   events: {
     title: 'Congresos, seminarios y divulgación',
-    meta: '7 eventos · 1 charla de divulgación',
+    meta: '7 eventos · 2 charlas de divulgación',
     items: [
       {
         when: '24–26 nov. 2026',
@@ -284,12 +283,20 @@ export const es = {
     timelineLabel: 'Línea de tiempo de congresos y seminarios',
     hint: 'Selecciona un hito para ver el detalle',
     outreachTitle: 'Divulgación',
-    outreach: {
-      when: '2026',
-      kind: 'Charla',
-      title: '«De estudiante a científico, del grado a doctorado»',
-      note: 'Charla para alumnado de Bachillerato del IES Juan Gris (Móstoles), dentro del Catálogo de Conferencias del CSIC dirigido al sistema educativo de la Comunidad de Madrid, organizada por la Unidad de Divulgación, Cultura Científica y Edición Digital del CCHS-CSIC.',
-    },
+    outreach: [
+      {
+        when: '2025',
+        kind: 'Charla',
+        title: '«De la biología a la arqueología»',
+        note: 'Charla para alumnado del IES Calderón de la Barca (Madrid), dentro del Catálogo de Conferencias del CSIC dirigido al sistema educativo de la Comunidad de Madrid, organizada por la Unidad de Divulgación, Cultura Científica y Edición Digital del CCHS-CSIC.',
+      },
+      {
+        when: '2026',
+        kind: 'Charla',
+        title: '«De estudiante a científico, del grado a doctorado»',
+        note: 'Charla para alumnado de Bachillerato del IES Juan Gris (Móstoles), dentro del Catálogo de Conferencias del CSIC dirigido al sistema educativo de la Comunidad de Madrid, organizada por la Unidad de Divulgación, Cultura Científica y Edición Digital del CCHS-CSIC.',
+      },
+    ],
   },
   contact: {
     title: 'Contacto',

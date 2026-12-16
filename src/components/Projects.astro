@@ -34,15 +34,12 @@ const { t } = Astro.props;
                 </td>
                 <td>{item.org}</td>
                 <td class="tech">{item.tech}</td>
-                <td class="res-cell">
-                  {'icon' in item && item.icon === 'amphora' && (
-                    <canvas class="res-amphora" data-amphora width="84" height="112" aria-hidden="true" />
-                  )}
+                <td>
                   {item.url ? (
                     <a href={item.url} target="_blank" rel="noopener noreferrer">
                       {item.urlLabel || t.projects.repoLabel}
                     </a>
-                  ) : 'icon' in item && item.icon ? null : (
+                  ) : (
                     '—'
                   )}
                 </td>
@@ -55,7 +52,3 @@ const { t } = Astro.props;
   </div>
 </section>
 
-<script>
-  import { initAmphoras } from '../scripts/amphora';
-  initAmphoras();
-</script>

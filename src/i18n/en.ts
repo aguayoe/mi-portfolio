@@ -27,7 +27,7 @@ export const en: Dict = {
     text: 'I am an R&D technician at the Centre for Human and Social Sciences (CCHS-CSIC), where I transform knowledge resources into more open and interoperable environments. I am interested in reproducible solutions, the use of standards/ontologies, and integrating data and natural language tools to make scientific knowledge easier to access.',
     skillsTitle: 'Skills',
     skillsLabel: 'Skills',
-    skills: ['FAIR data', 'Ontology engineering', 'Semantic modelling and ontologies', 'Interoperability', 'Data integration / ETL', 'Spatial Data Infrastructures (SDI)', 'Reproducibility and documentation', 'Data analysis', 'Digital Humanities', 'RAG'],
+    skills: ['FAIR data', 'Ontology engineering', 'Semantic modelling and ontologies', 'Interoperability', 'Data integration / ETL', 'Spatial Data Infrastructures (SDI)', 'Data analysis', 'Digital Humanities', 'RAG'],
     languagesTitle: 'Development',
     languagesLabel: 'Development',
     languages: ['R', 'Python', 'SQL', 'Bash', 'Docker', 'SPARQL', 'OWL/RDF (Turtle)', 'Git', 'Linux', 'LangChain', 'LangGraph', 'Flask', 'Streamlit'],
@@ -62,7 +62,6 @@ export const en: Dict = {
       },
       {
         name: 'Archaeological object ontology',
-        icon: 'amphora',
         desc: 'LLM-guided generation of an OWL ontology of the archaeological object from competency questions, aligned with CIDOC-CRM/CRMarchaeo, PROV-O, GeoSPARQL and OWL-Time.',
         org: 'CCHS-CSIC',
         tech: 'OWL · RDF · CIDOC-CRM · LLMs',
@@ -216,7 +215,7 @@ export const en: Dict = {
   },
   events: {
     title: 'Conferences, seminars and outreach',
-    meta: '7 events · 1 outreach talk',
+    meta: '7 events · 2 outreach talks',
     items: [
       {
         when: '24–26 Nov 2026',
@@ -286,12 +285,20 @@ export const en: Dict = {
     timelineLabel: 'Timeline of conferences and seminars',
     hint: 'Select a milestone to see its details',
     outreachTitle: 'Outreach',
-    outreach: {
-      when: '2026',
-      kind: 'Talk',
-      title: '“From student to scientist, from degree to PhD”',
-      note: 'Talk for upper-secondary students at IES Juan Gris (Móstoles), part of the CSIC Lecture Catalogue for schools in the Madrid region, organised by the CCHS-CSIC Outreach, Scientific Culture and Digital Publishing Unit.',
-    },
+    outreach: [
+      {
+        when: '2025',
+        kind: 'Talk',
+        title: '“From biology to archaeology”',
+        note: 'Talk for students at IES Calderón de la Barca (Madrid), part of the CSIC Lecture Catalogue for schools in the Madrid region, organised by the CCHS-CSIC Outreach, Scientific Culture and Digital Publishing Unit.',
+      },
+      {
+        when: '2026',
+        kind: 'Talk',
+        title: '“From student to scientist, from degree to PhD”',
+        note: 'Talk for upper-secondary students at IES Juan Gris (Móstoles), part of the CSIC Lecture Catalogue for schools in the Madrid region, organised by the CCHS-CSIC Outreach, Scientific Culture and Digital Publishing Unit.',
+      },
+    ],
   },
   contact: {
     title: 'Contact',

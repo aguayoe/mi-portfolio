@@ -94,14 +94,20 @@ const shortDate = (when: string) => when.replace(/\s*·.*$/, '').replace(/\s*(19
 
       <section class="agenda-outreach" aria-labelledby="outreach-title">
         <h3 id="outreach-title" class="xp-early-title">{ev.outreachTitle}</h3>
-        <div class="tl-outreach">
-          <p class="agenda-when">{ev.outreach.when}</p>
-          <div>
-            <p class="agenda-kind">{ev.outreach.kind}</p>
-            <h3>{ev.outreach.title}</h3>
-            <p class="agenda-note">{ev.outreach.note}</p>
-          </div>
-        </div>
+        <ul class="tl-outreach-list">
+          {
+            ev.outreach.map((talk) => (
+              <li class="tl-outreach">
+                <p class="agenda-when">{talk.when}</p>
+                <div>
+                  <p class="agenda-kind">{talk.kind}</p>
+                  <h3>{talk.title}</h3>
+                  <p class="agenda-note">{talk.note}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
       </section>
     </div>
   </div>
