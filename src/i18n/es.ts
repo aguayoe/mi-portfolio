@@ -96,12 +96,12 @@ export const es = {
     inReviewTitle: 'Artículos enviados',
     inReview: [
       {
-        title: 'Revisión sistemática actualizada',
+        title: 'Semantic Web Meets Spatial Digital Humanities: A Systematic Review of Semantic and Spatial Practices from a GIScience Perspective',
         venue: 'Geo-spatial Information Science (JCR Q1)',
         status: 'Enviado',
       },
       {
-        title: 'Desarrollo y evaluación del sistema RAG',
+        title: 'Retrieval-Augmented Generation for Archaeological Knowledge Exploitation: A Multilingual System for Querying Scientific Literature in Digital Heritage Contexts',
         venue: 'ACM Journal on Computing and Cultural Heritage (JOCCH)',
         status: 'En evaluación',
       },
@@ -185,6 +185,7 @@ export const es = {
       {
         when: '24–26 nov. 2026',
         kind: 'Póster',
+        type: 'poster',
         event: 'Encuentro de Reflexión Estratégica «Después del trabajo de campo» · ArchaeologyHub – Conexión Arqueología (CCHS-CSIC)',
         title: 'IDEArq: Infraestructura de Datos Espaciales de Investigación Arqueológica. Estado actual',
         note: 'En colaboración con el Instituto de Historia; aborda el sistema RAG y la ontología del objeto arqueológico.',
@@ -193,6 +194,7 @@ export const es = {
       {
         when: 'nov. 2026',
         kind: 'Ponencia',
+        type: 'talk',
         event: 'Jornadas Ibéricas de Infraestructuras de Datos Espaciales (JIIDE) 2026',
         title: null,
         note: 'Avances del sistema RAG; continuación de la ponencia de JIIDE 2025.',
@@ -201,6 +203,7 @@ export const es = {
       {
         when: '5 nov. 2026 · en línea',
         kind: 'Ponencia',
+        type: 'talk',
         event: 'Seminario de clausura del proyecto BADDO: «Historiografía en la era de la Inteligencia Artificial y las Humanidades Digitales»',
         title: null,
         note: 'Presentación del sistema RAG. Coorganizado con el grupo Historiografía 3.0 del Instituto de Historiografía «Julio Caro Baroja».',
@@ -209,6 +212,7 @@ export const es = {
       {
         when: '13–16 jun. 2026',
         kind: 'Póster',
+        type: 'poster',
         event: 'Escuela de Verano del CSIC: «Inteligencia Artificial y Conocimiento Abierto»',
         title: null,
         note: 'Póster sobre el sistema RAG.',
@@ -217,6 +221,7 @@ export const es = {
       {
         when: '11–12 jun. 2026',
         kind: 'Póster',
+        type: 'poster',
         event: 'Workshop CLARIAH-CM: «Hacia una infraestructura europea para las Artes y Humanidades en EOSC: CLARIN, DARIAH y SSHOC»',
         title: null,
         note: 'El sistema RAG y su evaluación sobre el corpus de publicaciones de IDEArq.',
@@ -225,6 +230,7 @@ export const es = {
       {
         when: 'nov. 2025',
         kind: 'Ponencia',
+        type: 'talk',
         event: 'Jornadas Ibéricas de Infraestructuras de Datos Espaciales (JIIDE) 2025',
         title: null,
         note: null,
@@ -233,12 +239,16 @@ export const es = {
       {
         when: 'jul. 2021',
         kind: 'Asistencia',
+        type: 'attendance',
         event: 'Congreso Anual de Biotecnología (FEBiotec)',
         title: null,
         note: null,
         links: [],
       },
     ],
+    legend: { poster: 'Póster', talk: 'Ponencia', attendance: 'Asistencia' },
+    timelineLabel: 'Línea de tiempo de congresos y seminarios',
+    hint: 'Selecciona un hito para ver el detalle',
     outreachTitle: 'Divulgación',
     outreach: {
       when: '2026',

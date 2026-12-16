@@ -6,6 +6,12 @@ interface Props {
 }
 const { t } = Astro.props;
 const ev = t.events;
+
+// Oldest → newest along the track; the newest milestone is selected by default.
+const items = [...ev.items].reverse();
+const lastIndex = items.length - 1;
+const yearOf = (when: string) => (when.match(/(19|20)\d{2}/) ?? [''])[0];
+const shortDate = (when: string) => when.replace(/\s*·.*$/, '').replace(/\s*(19|20)\d{2}$/, '');
 ---
 
 <section id="eventos" class="section" aria-labelledby="eventos-title">
@@ -15,45 +21,119 @@ const ev = t.events;
       <p class="cat-meta">{ev.meta}</p>
     </div>
 
-    <div class="card">
-      <ul class="agenda">
+    <div class="card tl" data-enhanced="false">
+      <ul class="tl-legend" aria-hidden="true">
+        <li><span class="tl-mark tl-mark--poster"></span>{ev.legend.poster}</li>
+        <li><span class="tl-mark tl-mark--talk"></span>{ev.legend.talk}</li>
+        <li><span class="tl-mark tl-mark--attendance"></span>{ev.legend.attendance}</li>
+      </ul>
+
+      <div class="tl-scroll">
+        <div class="tl-track" role="tablist" aria-label={ev.timelineLabel}>
+          {
+            items.map((item, i) => {
+              const year = yearOf(item.when);
+              const newYear = i === 0 || yearOf(items[i - 1].when) !== year;
+              return (
+                <div class:list={['tl-stop', { 'tl-stop--year': newYear }]}>
+                  {newYear && <span class="tl-year">{year}</span>}
+                  <button
+                    type="button"
+                    role="tab"
+                    id={`tl-tab-${i}`}
+                    class:list={['tl-dot', `tl-mark--${item.type}`]}
+                    aria-selected={i === lastIndex ? 'true' : 'false'}
+                    aria-controls={`tl-panel-${i}`}
+                    tabindex={i === lastIndex ? 0 : -1}
+                    title={item.event}
+                  >
+                    <span class="sr-only">
+                      {item.kind}: {item.event} ({item.when})
+                    </span>
+                  </button>
+                  <span class="tl-date" aria-hidden="true">
+                    {shortDate(item.when)}
+                  </span>
+                </div>
+              );
+            })
+          }
+        </div>
+      </div>
+      <p class="tl-hint">{ev.hint}</p>
+
+      <div class="tl-details">
         {
-          ev.items.map((item) => (
-            <li>
-              <p class="agenda-when">{item.when}</p>
-              <div>
-                <p class="agenda-kind">{item.kind}</p>
-                <h3>{item.event}</h3>
-                {item.title && <p class="agenda-title">«{item.title}»</p>}
-                {item.note && <p class="agenda-note">{item.note}</p>}
-                {item.links.length > 0 && (
-                  <p class="agenda-links">
-                    {item.links.map((link) => (
-                      <a class="agenda-link" href={link.href} target="_blank" rel="noopener noreferrer">
-                        {link.label} ↗
-                      </a>
-                    ))}
-                  </p>
-                )}
-              </div>
-            </li>
+          items.map((item, i) => (
+            <article
+              class:list={['tl-detail', { 'is-active': i === lastIndex }]}
+              id={`tl-panel-${i}`}
+              role="tabpanel"
+              aria-labelledby={`tl-tab-${i}`}
+            >
+              <p class="tl-detail-meta">
+                <span class:list={['agenda-kind', `agenda-kind--${item.type}`]}>{item.kind}</span>
+                <span class="agenda-when">{item.when}</span>
+              </p>
+              <h3>{item.event}</h3>
+              {item.title && <p class="agenda-title">«{item.title}»</p>}
+              {item.note && <p class="agenda-note">{item.note}</p>}
+              {item.links.length > 0 && (
+                <p class="agenda-links">
+                  {item.links.map((link) => (
+                    <a class="agenda-link" href={link.href} target="_blank" rel="noopener noreferrer">
+                      {link.label} ↗
+                    </a>
+                  ))}
+                </p>
+              )}
+            </article>
           ))
         }
-      </ul>
+      </div>
 
       <section class="agenda-outreach" aria-labelledby="outreach-title">
         <h3 id="outreach-title" class="xp-early-title">{ev.outreachTitle}</h3>
-        <ul class="agenda">
-          <li>
-            <p class="agenda-when">{ev.outreach.when}</p>
-            <div>
-              <p class="agenda-kind">{ev.outreach.kind}</p>
-              <h3>{ev.outreach.title}</h3>
-              <p class="agenda-note">{ev.outreach.note}</p>
-            </div>
-          </li>
-        </ul>
+        <div class="tl-outreach">
+          <p class="agenda-when">{ev.outreach.when}</p>
+          <div>
+            <p class="agenda-kind">{ev.outreach.kind}</p>
+            <h3>{ev.outreach.title}</h3>
+            <p class="agenda-note">{ev.outreach.note}</p>
+          </div>
+        </div>
       </section>
     </div>
   </div>
 </section>
+
+<script>
+  // Progressive enhancement: without JS every milestone detail stays visible as a list.
+  const root = document.querySelector<HTMLElement>('.tl');
+  if (root) {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
+    const activate = (index: number, focus = false) => {
+      tabs.forEach((tab, i) => {
+        const on = i === index;
+        tab.setAttribute('aria-selected', String(on));
+        tab.tabIndex = on ? 0 : -1;
+        panels[i].classList.toggle('is-active', on);
+      });
+      if (focus) {
+        tabs[index].focus();
+        tabs[index].scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+      }
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => activate(i));
+      tab.addEventListener('keydown', (e) => {
+        const keys: Record<string, number> = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 };
+        if (!(e.key in keys)) return;
+        e.preventDefault();
+        activate(Math.max(0, Math.min(tabs.length - 1, keys[e.key])), true);
+      });
+    });
+    root.dataset.enhanced = 'true';
+  }
+</script>

@@ -98,12 +98,12 @@ export const en: Dict = {
     inReviewTitle: 'Submitted articles',
     inReview: [
       {
-        title: 'Updated systematic review',
+        title: 'Semantic Web Meets Spatial Digital Humanities: A Systematic Review of Semantic and Spatial Practices from a GIScience Perspective',
         venue: 'Geo-spatial Information Science (JCR Q1)',
         status: 'Submitted',
       },
       {
-        title: 'Development and evaluation of the RAG system',
+        title: 'Retrieval-Augmented Generation for Archaeological Knowledge Exploitation: A Multilingual System for Querying Scientific Literature in Digital Heritage Contexts',
         venue: 'ACM Journal on Computing and Cultural Heritage (JOCCH)',
         status: 'Under review',
       },
@@ -187,6 +187,7 @@ export const en: Dict = {
       {
         when: '24–26 Nov 2026',
         kind: 'Poster',
+        type: 'poster',
         event: 'Strategic Reflection Meeting “After fieldwork” · ArchaeologyHub – Conexión Arqueología (CCHS-CSIC)',
         title: 'IDEArq: Infraestructura de Datos Espaciales de Investigación Arqueológica. Estado actual',
         note: 'With the Institute of History; covers the RAG system and the archaeological object ontology.',
@@ -195,6 +196,7 @@ export const en: Dict = {
       {
         when: 'Nov 2026',
         kind: 'Talk',
+        type: 'talk',
         event: 'Iberian Conference on Spatial Data Infrastructures (JIIDE) 2026',
         title: null,
         note: 'Progress of the RAG system; follow-up to the JIIDE 2025 talk.',
@@ -203,6 +205,7 @@ export const en: Dict = {
       {
         when: '5 Nov 2026 · online',
         kind: 'Talk',
+        type: 'talk',
         event: 'BADDO project closing seminar: “Historiography in the age of Artificial Intelligence and Digital Humanities”',
         title: null,
         note: 'Presentation of the RAG system. Co-organised with the Historiografía 3.0 group of the “Julio Caro Baroja” Institute of Historiography.',
@@ -211,6 +214,7 @@ export const en: Dict = {
       {
         when: '13–16 Jun 2026',
         kind: 'Poster',
+        type: 'poster',
         event: 'CSIC Summer School: “Artificial Intelligence and Open Knowledge”',
         title: null,
         note: 'Poster on the RAG system.',
@@ -219,6 +223,7 @@ export const en: Dict = {
       {
         when: '11–12 Jun 2026',
         kind: 'Poster',
+        type: 'poster',
         event: 'CLARIAH-CM Workshop: “Towards a European infrastructure for the Arts and Humanities in EOSC: CLARIN, DARIAH and SSHOC”',
         title: null,
         note: 'The RAG system and its evaluation on the IDEArq publication corpus.',
@@ -227,6 +232,7 @@ export const en: Dict = {
       {
         when: 'Nov 2025',
         kind: 'Talk',
+        type: 'talk',
         event: 'Iberian Conference on Spatial Data Infrastructures (JIIDE) 2025',
         title: null,
         note: null,
@@ -235,12 +241,16 @@ export const en: Dict = {
       {
         when: 'Jul 2021',
         kind: 'Attendance',
+        type: 'attendance',
         event: 'Annual Biotechnology Congress (FEBiotec)',
         title: null,
         note: null,
         links: [],
       },
     ],
+    legend: { poster: 'Poster', talk: 'Talk', attendance: 'Attendance' },
+    timelineLabel: 'Timeline of conferences and seminars',
+    hint: 'Select a milestone to see its details',
     outreachTitle: 'Outreach',
     outreach: {
       when: '2026',
