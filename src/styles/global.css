@@ -483,3 +483,52 @@ table.catalog td a{font-family:var(--font-mono);font-size:0.82rem;overflow-wrap:
 @media (prefers-reduced-motion: reduce){
   .tl-dot{transition:none}
 }
+
+/* About: text card + FAIR layers stack (CSS 3D) */
+.about-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;align-items:stretch}
+.stack-viz{position:relative;margin:0;min-height:460px;border-radius:var(--radius);border:1px solid var(--border);overflow:hidden;
+  background:radial-gradient(circle at 50% 40%,rgba(34,211,238,0.10),transparent 65%),rgba(255,255,255,0.02)}
+.stack-toggle{position:absolute;left:16px;top:14px;z-index:2;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--accent);background:rgba(7,15,28,0.6);color:var(--text);font:500 0.8rem var(--font-body);cursor:pointer}
+.stack-toggle:hover{background:rgba(34,211,238,0.12)}
+.stack-scene{position:absolute;inset:40px 0 150px;display:grid;place-items:center;perspective:1100px}
+.stack-inner{position:relative;width:200px;height:200px;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(-42deg);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.stack-layer{position:absolute;inset:0;border-radius:18px;border:1px solid rgba(255,255,255,0.18);display:grid;place-items:center;transition:transform .9s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+.stack-layer span{position:absolute;left:12px;top:10px;font-family:var(--font-mono);font-size:0.68rem;color:var(--text)}
+.stack-layer svg{width:72%;height:72%}
+.stack-l1{background:linear-gradient(135deg,rgba(251,191,36,0.20),rgba(251,191,36,0.05));transform:translateZ(0)}
+.stack-l2{background:linear-gradient(135deg,rgba(167,243,208,0.20),rgba(167,243,208,0.05));transform:translateZ(12px)}
+.stack-l3{background:linear-gradient(135deg,rgba(34,211,238,0.22),rgba(34,211,238,0.05));transform:translateZ(24px)}
+.stack-l4{background:linear-gradient(135deg,rgba(233,213,255,0.22),rgba(233,213,255,0.05));transform:translateZ(36px)}
+.stack-viz.is-open .stack-l2{transform:translateZ(58px)}
+.stack-viz.is-open .stack-l3{transform:translateZ(116px)}
+.stack-viz.is-open .stack-l4{transform:translateZ(174px)}
+.stack-viz.is-open .stack-inner{transform:rotateX(58deg) rotateZ(-38deg) translateZ(-78px)}
+.stack-viz.is-open .stack-layer{box-shadow:0 0 30px rgba(34,211,238,0.10)}
+.stack-viz figcaption{position:absolute;left:16px;right:16px;bottom:12px}
+.stack-legend{list-style:none;margin:0 0 6px;padding:0;font-family:var(--font-mono);font-size:0.72rem;color:var(--muted);line-height:1.7}
+.stack-legend b{color:var(--text);font-weight:500}
+.stack-caption{margin:0;font-family:var(--font-mono);font-size:0.72rem;color:var(--accent)}
+@media (max-width:900px){.about-grid{grid-template-columns:1fr}.stack-viz{min-height:420px}}
+@media (prefers-reduced-motion: reduce){.stack-inner,.stack-layer{transition:none}}
+
+/* Projects: decorative amphora in the ontology row */
+.res-cell{position:relative}
+.res-amphora{display:block;width:44px;height:60px}
+
+/* Education: degrees row + courses grouped by theme */
+.degrees{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.degrees li{position:relative;padding-left:16px;border-left:2px solid rgba(56,189,248,0.35)}
+.degrees li:first-child{border-left-color:var(--accent)}
+.degrees p{margin:0}
+.degree-name{font-weight:600;margin:2px 0 4px!important;line-height:1.4}
+.degrees .muted{font-size:0.9rem}
+.courses-heading{margin:28px 0 12px;font-size:1.15rem;font-weight:650}
+.course-themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.course-theme .course-issuer{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.course-count{font-family:var(--font-mono);font-size:0.72rem;color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:0 8px}
+.courses li{flex-direction:column;align-items:flex-start;gap:2px;padding:9px 0;border-top:1px solid var(--border)}
+.courses li:first-child{border-top:0;padding-top:0}
+.course-name{font-size:0.94rem;line-height:1.45}
+.course-meta{font-family:var(--font-mono);font-size:0.74rem;color:var(--muted)}
+.course-ongoing{display:inline-block;margin-left:8px;font-family:var(--font-mono);font-size:0.68rem;color:var(--accent);border:1px solid rgba(34,211,238,0.4);border-radius:6px;padding:0 6px;vertical-align:2px}
+@media (max-width:900px){.degrees,.course-themes{grid-template-columns:1fr}}

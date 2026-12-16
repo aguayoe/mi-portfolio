@@ -5,29 +5,108 @@ interface Props {
   t: Dict;
 }
 const { t } = Astro.props;
+const st = t.about.stack;
+// Layers are drawn bottom (01) to top (04); the legend reads top-down like the stack.
+const legend = [...st.layers].reverse();
 ---
 
 <section id="sobre-mi" class="section" aria-labelledby="sobre-mi-title">
   <div class="container">
     <h2 id="sobre-mi-title">{t.about.title}</h2>
-    <div class="card">
-      <p class="muted">{t.about.text}</p>
+    <div class="about-grid">
+      <div class="card">
+        <p class="muted">{t.about.text}</p>
 
-      <div class="skills-grid">
-        <div class="skills-block">
-          <h3 class="skills-title">{t.about.skillsTitle}</h3>
-          <ul class="chips chips-purple" aria-label={t.about.skillsLabel}>
-            {t.about.skills.map((skill) => <li>{skill}</li>)}
-          </ul>
-        </div>
+        <div class="skills-grid">
+          <div class="skills-block">
+            <h3 class="skills-title">{t.about.skillsTitle}</h3>
+            <ul class="chips chips-purple" aria-label={t.about.skillsLabel}>
+              {t.about.skills.map((skill) => <li>{skill}</li>)}
+            </ul>
+          </div>
 
-        <div class="skills-block">
-          <h3 class="skills-title">{t.about.languagesTitle}</h3>
-          <ul class="chips chips-green" aria-label={t.about.languagesLabel}>
-            {t.about.languages.map((lang) => <li>{lang}</li>)}
-          </ul>
+          <div class="skills-block">
+            <h3 class="skills-title">{t.about.languagesTitle}</h3>
+            <ul class="chips chips-green" aria-label={t.about.languagesLabel}>
+              {t.about.languages.map((lang) => <li>{lang}</li>)}
+            </ul>
+          </div>
         </div>
       </div>
+
+      <figure class="stack-viz is-open" id="stack-viz" aria-label={st.label}>
+        <button
+          class="stack-toggle"
+          type="button"
+          id="stack-toggle"
+          aria-pressed="true"
+          data-open={st.open}
+          data-close={st.close}
+        >
+          {st.close}
+        </button>
+        <div class="stack-scene" aria-hidden="true">
+          <div class="stack-inner">
+            <div class="stack-layer stack-l1">
+              <span>{st.layers[0].n} · {st.layers[0].short}</span>
+              <svg viewBox="0 0 100 100"><g fill="none" stroke="#fbbf24" stroke-opacity=".8"><rect x="12" y="18" width="76" height="64" rx="4"></rect><path d="M12 34h76M12 50h76M12 66h76M38 18v64M64 18v64"></path></g></svg>
+            </div>
+            <div class="stack-layer stack-l2">
+              <span>{st.layers[1].n} · {st.layers[1].short}</span>
+              <svg viewBox="0 0 100 100"><g fill="#a7f3d0"><circle cx="22" cy="50" r="7"></circle><circle cx="78" cy="50" r="7"></circle></g><path d="M29 50h40" stroke="#a7f3d0" stroke-width="2"></path><path d="M64 45l6 5-6 5" fill="none" stroke="#a7f3d0" stroke-width="2"></path></svg>
+            </div>
+            <div class="stack-layer stack-l3">
+              <span>{st.layers[2].n} · {st.layers[2].short}</span>
+              <svg viewBox="0 0 100 100"><g stroke="#22d3ee" stroke-opacity=".7"><path d="M50 50L22 28M50 50L80 30M50 50L26 76M50 50L78 74M22 28L80 30M26 76L78 74"></path></g><g fill="#22d3ee"><circle cx="50" cy="50" r="7"></circle><circle cx="22" cy="28" r="5"></circle><circle cx="80" cy="30" r="5"></circle><circle cx="26" cy="76" r="5"></circle><circle cx="78" cy="74" r="5"></circle></g></svg>
+            </div>
+            <div class="stack-layer stack-l4">
+              <span>{st.layers[3].n} · {st.layers[3].short}</span>
+              <svg viewBox="0 0 100 100"><g fill="none" stroke="#e9d5ff" stroke-opacity=".85"><rect x="18" y="22" width="64" height="16" rx="4"></rect><rect x="18" y="44" width="64" height="16" rx="4"></rect><rect x="18" y="66" width="64" height="16" rx="4"></rect></g></svg>
+            </div>
+          </div>
+        </div>
+        <figcaption>
+          <ol class="stack-legend">
+            {
+              legend.map((layer) => (
+                <li>
+                  <b>{layer.n}</b> {layer.text}
+                </li>
+              ))
+            }
+          </ol>
+          <p class="stack-caption">{st.caption}</p>
+        </figcaption>
+      </figure>
     </div>
   </div>
 </section>
+
+<script>
+  // Layers separate when the figure scrolls into view; the button overrides it.
+  const fig = document.getElementById('stack-viz');
+  const btn = document.getElementById('stack-toggle') as HTMLButtonElement | null;
+  if (fig && btn) {
+    let userChoice = false;
+    const set = (open: boolean) => {
+      fig.classList.toggle('is-open', open);
+      btn.setAttribute('aria-pressed', String(open));
+      btn.textContent = (open ? btn.dataset.close : btn.dataset.open) ?? '';
+    };
+    btn.addEventListener('click', () => {
+      userChoice = true;
+      set(!fig.classList.contains('is-open'));
+    });
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduced && typeof IntersectionObserver !== 'undefined') {
+      set(false);
+      new IntersectionObserver(
+        (entries) => {
+          if (userChoice) return;
+          set(entries.some((e) => e.intersectionRatio >= 0.55));
+        },
+        { threshold: [0, 0.55, 1] },
+      ).observe(fig);
+    }
+  }
+</script>

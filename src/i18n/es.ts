@@ -29,6 +29,18 @@ export const es = {
     languagesTitle: 'Desarrollo',
     languagesLabel: 'Desarrollo',
     languages: ['R', 'Python', 'SQL', 'Bash', 'Docker', 'SPARQL', 'OWL/RDF (Turtle)', 'Git', 'Linux', 'LangChain', 'LangGraph', 'Flask', 'Streamlit'],
+    stack: {
+      label: 'Del dato al conocimiento FAIR: capas del flujo de trabajo',
+      open: 'Separar capas',
+      close: 'Juntar capas',
+      caption: 'del dato al conocimiento FAIR',
+      layers: [
+        { n: '01', short: 'datos', text: 'datos fuente · CSV · PDF' },
+        { n: '02', short: 'RDF', text: 'RDF · ontologías' },
+        { n: '03', short: 'grafo', text: 'grafo de conocimiento' },
+        { n: '04', short: 'servicios', text: 'servicios · SPARQL · FAIR Data Point' },
+      ],
+    },
   },
   projects: {
     title: 'Proyectos',
@@ -48,6 +60,7 @@ export const es = {
       },
       {
         name: 'Ontología del objeto arqueológico',
+        icon: 'amphora',
         desc: 'Generación de una ontología OWL del objeto arqueológico guiada por LLMs a partir de preguntas de competencia, alineada con CIDOC-CRM/CRMarchaeo, PROV-O, GeoSPARQL y OWL-Time.',
         org: 'CCHS-CSIC',
         tech: 'OWL · RDF · CIDOC-CRM · LLMs',
@@ -155,26 +168,47 @@ export const es = {
   },
   education: {
     title: 'Formación',
-    meta: '3 estudios · 4 cursos',
+    meta: '3 estudios · 12 cursos',
     studiesTitle: 'Estudios',
     studies: [
       { degree: 'Máster — Ciencia de Datos e Ingeniería de Datos en la Nube', school: 'Universidad de Castilla-La Mancha (UCLM)', when: 'oct. 2024 – sept. 2025' },
       { degree: 'Máster — Bioinformática y Biología Computacional', school: 'Universidad Autónoma de Madrid (UAM)', when: 'sept. 2022 – jun. 2024' },
       { degree: 'Grado — Biotecnología', school: 'Universidad de Murcia', when: '2015 – 2019' },
     ],
-    coursesTitle: 'Cursos y certificaciones',
+    coursesTitle: "Cursos y certificaciones",
+    ongoing: "en curso",
     courses: [
       {
-        issuer: 'CSIC',
+        theme: "IA y ciencia de datos",
         items: [
-          { name: 'Escuela de Invierno Momentum — Ciencia de Datos & IA', when: 'ene. 2026' },
-          { name: 'Curso Avanzado con ArcGIS Pro', when: '' },
-          { name: 'Curso Básico con ArcGIS Pro', when: '' },
+          { name: "Bootcamp Data & IA Aplicada a la Investigación", issuer: "UpgradeHub", when: "oct. 2026 – mar. 2027", ongoing: true },
+          { name: "Escuela de Verano del CSIC: IA y Conocimiento Abierto", issuer: "CSIC", when: "jul. 2026", ongoing: false },
+          { name: "Generative AI Essentials on AWS", issuer: "AWS", when: "may. 2026", ongoing: false },
+          { name: "Escuela de Invierno Momentum — Ciencia de Datos & IA", issuer: "CSIC", when: "ene. 2026", ongoing: false },
         ],
       },
       {
-        issuer: 'AWS',
-        items: [{ name: 'AWS Cloud Quest: Cloud Practitioner — Training Badge', when: 'oct. 2025' }],
+        theme: "Web semántica y datos abiertos",
+        items: [
+          { name: "Conjuntos de datos abiertos de alto valor: condiciones y características para su publicación, reutilización y catalogación", issuer: "IGN-CNIG · Plan de Formación Interadministrativo", when: "nov. 2026", ongoing: false },
+          { name: "Semantic Web", issuer: "Universidad Politécnica de Madrid", when: "feb. 2025", ongoing: false },
+        ],
+      },
+      {
+        theme: "Humanidades Digitales",
+        items: [
+          { name: "I Curso de Verano CLARIAH-ES: Impulsando las Humanidades Digitales en la era de la IA generativa", issuer: "Cursos de Verano UPV/EHU", when: "jun. 2026", ongoing: false },
+          { name: "Ciencias Sociales y Humanidades Digitales en ciencia abierta: el poder de gestionar tus datos", issuer: "Universidad Complutense de Madrid · CLARIAH-CM", when: "jul. 2025", ongoing: false },
+        ],
+      },
+      {
+        theme: "Sistemas, nube y SIG",
+        items: [
+          { name: "Seguridad en Sistemas Linux", issuer: "CSIC", when: "nov. 2026", ongoing: false },
+          { name: "Introducción a Linux", issuer: "CSIC", when: "may. 2026", ongoing: false },
+          { name: "AWS Cloud Quest: Cloud Practitioner — Training Badge", issuer: "AWS", when: "oct. 2025", ongoing: false },
+          { name: "ArcGIS Pro (cursos básico y avanzado)", issuer: "CSIC", when: null, ongoing: false },
+        ],
       },
     ],
   },
