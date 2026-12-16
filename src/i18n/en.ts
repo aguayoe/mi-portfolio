@@ -98,7 +98,7 @@ export const en: Dict = {
       {
         role: 'R&D Technician',
         org: 'CCHS-CSIC',
-        when: 'Dec 2024 – present · Madrid (hybrid)',
+        when: 'Dec 2024 – present · Madrid',
         current: true,
         bullets: [
           'Transforming Digital Humanities resources into an open knowledge platform.',
@@ -204,7 +204,7 @@ export const en: Dict = {
     ariaLabel: "Knowledge graph of Elena Aguayo's trajectory",
     hint: 'Drag to rotate · select a node to see its relations',
     filtersLabel: 'Filter the graph',
-    filters: { all: 'All', project: 'Projects', pub: 'Publications', org: 'Institutions', skill: 'Technologies' },
+    filters: { all: 'All', project: 'Projects', pub: 'Publications', org: 'Institutions', skill: 'Technologies & skills' },
     types: { person: 'Person', project: 'Project', pub: 'Publication or talk', org: 'Institution', skill: 'Technology or skill' },
     closePanel: 'Close detail',
     goSection: 'Go to section →',

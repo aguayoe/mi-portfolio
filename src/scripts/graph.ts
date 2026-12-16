@@ -8,6 +8,7 @@ interface KNode {
   id: string;
   type: NodeType;
   label: string;
+  short?: string;
   desc: string;
   href?: string;
   x?: number;
@@ -90,8 +91,20 @@ export function initKnowledgeGraph(): void {
     return true;
   }
 
+  function refreshLabels(): void {
+    for (const n of payload.nodes) {
+      const el = (n as Node3D).__labelEl;
+      if (el) el.style.opacity = matches(n) ? '1' : '0.25';
+    }
+  }
+
+  type Node3D = KNode & { __labelEl?: HTMLElement };
+  // Permanent labels: Elena + the three projects (publication/tech nodes keep hover tooltips to avoid clutter).
+  const hasPermanentLabel = (n: KNode) => n.type === 'person' || n.type === 'project';
+
   function refreshStyles(): void {
     if (!graph) return;
+    refreshLabels();
     const dimmed = !!(focusNode() || filter);
     graph.nodeColor((n: KNode) => (matches(n) ? COLORS[n.type] : rgba(COLORS[n.type], 0.22)));
     graph.linkColor((l: KLink) => {
@@ -100,6 +113,10 @@ export function initKnowledgeGraph(): void {
     });
     // Width > 0 renders cylinders: radius = width/2 in world units (node radius is ~8.5-12.6).
     graph.linkWidth((l: KLink) => (dimmed ? (linkActive(l) ? 3.5 : 1.2) : 2));
+    graph.linkDirectionalArrowColor((l: KLink) => {
+      if (!dimmed) return 'rgba(203,213,225,0.4)';
+      return linkActive(l) ? 'rgba(34,211,238,0.45)' : 'rgba(148,163,184,0.15)';
+    });
   }
 
   function relationsOf(n: KNode) {
@@ -189,12 +206,20 @@ export function initKnowledgeGraph(): void {
       return;
     }
 
-    import('3d-force-graph')
-      .then(({ default: ForceGraph3D }) => {
+    Promise.all([
+      import('3d-force-graph'),
+      import('three/addons/renderers/CSS2DRenderer.js'),
+    ])
+      .then(([fgMod, css2dMod]) => {
         const reduced = prefersReduced();
         // v1.80 API: new ForceGraph3D(element, configOptions)
-        const Ctor = ForceGraph3D as unknown as new (el: HTMLElement, cfg?: Record<string, unknown>) => any;
-        const g = new Ctor(host!, { controlType: 'orbit', rendererConfig: { antialias: true, alpha: true } });
+        const Ctor = (fgMod as any).default as new (el: HTMLElement, cfg?: Record<string, unknown>) => any;
+        const { CSS2DRenderer, CSS2DObject } = css2dMod as any;
+        const g = new Ctor(host!, {
+          controlType: 'orbit',
+          rendererConfig: { antialias: true, alpha: true },
+          extraRenderers: [new CSS2DRenderer()],
+        });
         graph = g;
 
         g.width(host!.clientWidth || 600)
@@ -208,9 +233,24 @@ export function initKnowledgeGraph(): void {
           .nodeOpacity(1)
           .nodeLabel((n: KNode) => n.label)
           .nodeColor((n: KNode) => (matches(n) ? COLORS[n.type] : rgba(COLORS[n.type], 0.22)))
+          .nodeThreeObjectExtend(true)
+          .nodeThreeObject((n: Node3D) => {
+            if (!hasPermanentLabel(n)) return null;
+            const el = document.createElement('div');
+            el.className = `kg3d-label ${n.type === 'project' ? 'kg3d-label--below' : 'kg3d-label--above'}`;
+            const span = document.createElement('span');
+            span.textContent = n.short ?? n.label;
+            el.appendChild(span);
+            n.__labelEl = el;
+            return new CSS2DObject(el);
+          })
           .linkColor(() => '#cbd5e1')
           .linkWidth(() => 2)
           .linkOpacity(1)
+          .linkLabel((l: KLink) => l.pred)
+          .linkDirectionalArrowLength(6)
+          .linkDirectionalArrowRelPos(0.62)
+          .linkDirectionalArrowColor(() => 'rgba(203,213,225,0.4)')
           .linkResolution(6)
           .enableNodeDrag(false)
           .warmupTicks(reduced ? 80 : 40)
@@ -230,7 +270,7 @@ export function initKnowledgeGraph(): void {
         const fit = () => {
           if (fitted) return;
           fitted = true;
-          g.zoomToFit(reduced ? 0 : 500, 42);
+          g.zoomToFit(reduced ? 0 : 500, 28);
         };
         g.onEngineStop(fit);
         window.setTimeout(fit, 1200);

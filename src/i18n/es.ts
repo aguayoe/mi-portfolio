@@ -96,7 +96,7 @@ export const es = {
       {
         role: 'Técnico I+D',
         org: 'CCHS-CSIC',
-        when: 'dic. 2024 – actual · Madrid (híbrido)',
+        when: 'dic. 2024 – actual · Madrid',
         current: true,
         bullets: [
           'Transformación de recursos de Humanidades Digitales hacia una plataforma de conocimiento abierto.',
@@ -202,7 +202,7 @@ export const es = {
     ariaLabel: 'Grafo de conocimiento de la trayectoria de Elena Aguayo',
     hint: 'Arrastra para girar · selecciona un nodo para ver sus relaciones',
     filtersLabel: 'Filtrar el grafo',
-    filters: { all: 'Todo', project: 'Proyectos', pub: 'Publicaciones', org: 'Instituciones', skill: 'Tecnologías' },
+    filters: { all: 'Todo', project: 'Proyectos', pub: 'Publicaciones', org: 'Instituciones', skill: 'Tecnologías y competencias' },
     types: { person: 'Persona', project: 'Proyecto', pub: 'Publicación o charla', org: 'Institución', skill: 'Tecnología o competencia' },
     closePanel: 'Cerrar detalle',
     goSection: 'Ir a la sección →',

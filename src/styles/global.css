@@ -424,3 +424,8 @@ table.catalog td a{font-family:var(--font-mono);font-size:0.82rem;overflow-wrap:
   .publication-card{grid-template-columns:1fr}
   .agenda li{grid-template-columns:1fr;gap:4px}
 }
+
+/* Knowledge graph: permanent labels for key nodes (CSS2DRenderer) */
+.kg3d-label{width:0;height:0;pointer-events:none}
+.kg3d-label span{position:relative;top:20px;display:inline-block;transform:translateX(-50%);font-family:var(--font-mono);font-size:10px;line-height:1.2;color:var(--text);white-space:nowrap;padding:1px 5px;background:rgba(7,15,28,0.8);border:1px solid var(--border);border-radius:5px;transition:opacity 0.2s ease}
+.kg3d-label--above span{top:-20px}

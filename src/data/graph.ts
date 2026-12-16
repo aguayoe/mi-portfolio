@@ -9,6 +9,8 @@ export interface GraphNode {
   type: GraphNodeType;
   label: Record<Locale, string>;
   desc: Record<Locale, string>;
+  /** Optional short label for the permanent 3D label. */
+  short?: Record<Locale, string>;
   href?: string;
 }
 
@@ -16,10 +18,10 @@ type LinkTuple = [from: string, to: string, pred: Record<Locale, string>];
 
 export const graphNodes: GraphNode[] = [
   { id: 'elena', type: 'person', label: { es: 'Elena Aguayo', en: 'Elena Aguayo' }, desc: { es: 'Técnico I+D en CCHS-CSIC. Datos FAIR, ciencia abierta y Humanidades Digitales.', en: 'R&D Technician at CCHS-CSIC. FAIR data, open science and Digital Humanities.' }, href: '#sobre-mi' },
-  { id: 'p-plat', type: 'project', label: { es: 'Plataforma de Conocimiento Abierto', en: 'Open Knowledge Platform' }, desc: { es: 'Transformación de recursos de Humanidades Digitales hacia una plataforma de conocimiento abierto, con foco en interoperabilidad, gobernanza y reutilización.', en: 'Transforming Digital Humanities resources into an open knowledge platform focused on interoperability, governance and reuse.' }, href: '#proyectos' },
-  { id: 'p-rag', type: 'project', label: { es: 'Sistema RAG arqueológico', en: 'Archaeological RAG system' }, desc: { es: 'RAG sobre un corpus de 525 PDFs de IDEArq con Weaviate, LangChain/LangGraph y evaluación con RAGAs.', en: 'RAG over a 525-PDF corpus from IDEArq with Weaviate, LangChain/LangGraph and evaluation with RAGAs.' }, href: '#proyectos' },
-  { id: 'p-fair', type: 'project', label: { es: 'FAIRificación de germoplasma', en: 'Germplasm FAIRification' }, desc: { es: 'Mapeo a ontologías y transformación a RDF con YARRRML para el Banco de Germoplasma BGV-UPM.', en: 'Ontology mapping and RDF transformation with YARRRML for the BGV-UPM Germplasm Bank.' }, href: '#proyectos' },
-  { id: 'pub-flair', type: 'pub', label: { es: 'FLAIR-GG · Scientific Data', en: 'FLAIR-GG · Scientific Data' }, desc: { es: 'The FLAIR-GG federated network of FAIR germplasm data resources (Nature Portfolio).', en: 'The FLAIR-GG federated network of FAIR germplasm data resources (Nature Portfolio).' }, href: '#publicaciones' },
+  { id: 'p-plat', type: 'project', label: { es: 'Plataforma de Conocimiento Abierto', en: 'Open Knowledge Platform' }, desc: { es: 'Transformación de recursos de Humanidades Digitales hacia una plataforma de conocimiento abierto, con foco en interoperabilidad, gobernanza y reutilización.', en: 'Transforming Digital Humanities resources into an open knowledge platform focused on interoperability, governance and reuse.' }, href: '#proyectos' , short: { es: 'Plataforma abierta', en: 'Open platform' }, },
+  { id: 'p-rag', type: 'project', label: { es: 'Sistema RAG arqueológico', en: 'Archaeological RAG system' }, desc: { es: 'RAG sobre un corpus de 525 PDFs de IDEArq con Weaviate, LangChain/LangGraph y evaluación con RAGAs.', en: 'RAG over a 525-PDF corpus from IDEArq with Weaviate, LangChain/LangGraph and evaluation with RAGAs.' }, href: '#proyectos' , short: { es: 'RAG arqueológico', en: 'Archaeological RAG' }, },
+  { id: 'p-fair', type: 'project', label: { es: 'FAIRificación de germoplasma', en: 'Germplasm FAIRification' }, desc: { es: 'Mapeo a ontologías y transformación a RDF con YARRRML para el Banco de Germoplasma BGV-UPM.', en: 'Ontology mapping and RDF transformation with YARRRML for the BGV-UPM Germplasm Bank.' }, href: '#proyectos' , short: { es: 'FAIRificación', en: 'FAIRification' }, },
+  { id: 'pub-flair', type: 'pub', label: { es: 'FLAIR-GG · Scientific Data', en: 'FLAIR-GG · Scientific Data' }, desc: { es: 'The FLAIR-GG federated network of FAIR germplasm data resources (Nature Portfolio).', en: 'The FLAIR-GG federated network of FAIR germplasm data resources (Nature Portfolio).' }, href: '#publicaciones' , short: { es: 'FLAIR-GG', en: 'FLAIR-GG' }, },
   { id: 't-jiide', type: 'pub', label: { es: 'JIIDE 2025', en: 'JIIDE 2025' }, desc: { es: 'Presentación en las Jornadas Ibéricas de Infraestructuras de Datos Espaciales, nov. 2025.', en: 'Talk at the Iberian Conference on Spatial Data Infrastructures, Nov 2025.' }, href: '#eventos' },
   { id: 'cchs', type: 'org', label: { es: 'CCHS-CSIC', en: 'CCHS-CSIC' }, desc: { es: 'Centro de Ciencias Humanas y Sociales. Técnico I+D desde dic. 2024.', en: 'Centre for Human and Social Sciences. R&D Technician since Dec 2024.' }, href: '#trayectoria' },
   { id: 'cbgp', type: 'org', label: { es: 'CBGP (UPM-INIA-CSIC)', en: 'CBGP (UPM-INIA-CSIC)' }, desc: { es: 'Associate Scientist, sept. 2023 – ago. 2024.', en: 'Associate Scientist, Sep 2023 – Aug 2024.' }, href: '#trayectoria' },
