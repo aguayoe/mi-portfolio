@@ -1,0 +1,46 @@
+---
+import type { Dict } from '../i18n/es';
+import pubImage from '../assets/publications/flair-gg-fair-pipeline.png';
+
+interface Props {
+  t: Dict;
+}
+const { t } = Astro.props;
+---
+
+<section id="publicaciones" class="section" aria-labelledby="publicaciones-title">
+  <div class="container">
+    <h2 id="publicaciones-title">{t.publications.title}</h2>
+
+    <div class="grid publications-grid">
+      {
+        t.publications.items.map((pub) => (
+          <article class="card publication-card publication-card--vertical">
+            <div class="publication-media">
+              <img src={pubImage.src} alt={pub.imageAlt} width={pubImage.width} height={pubImage.height} loading="lazy" decoding="async" />
+            </div>
+
+            <div class="publication-body">
+              <h3>{pub.title}</h3>
+              <p class="muted">{pub.desc}</p>
+              <p class="publication-links">
+                {pub.links.map((link, i) => (
+                  <>
+                    {i > 0 && (
+                      <>
+                        <span aria-hidden="true"> · </span>
+                      </>
+                    )}
+                    <a href={link.href} target="_blank" rel="noopener noreferrer">
+                      {link.label}
+                    </a>
+                  </>
+                ))}
+              </p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

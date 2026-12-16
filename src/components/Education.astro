@@ -1,0 +1,51 @@
+---
+import type { Dict } from '../i18n/es';
+
+interface Props {
+  t: Dict;
+}
+const { t } = Astro.props;
+---
+
+<section id="formacion" class="section" aria-labelledby="formacion-title">
+  <div class="container">
+    <h2 id="formacion-title">{t.education.title}</h2>
+
+    <div class="grid two-col">
+      <article class="card" aria-labelledby="estudios-title">
+        <h3 id="estudios-title">{t.education.studiesTitle}</h3>
+
+        <div class="timeline" role="list">
+          {
+            t.education.studies.map((study) => (
+              <div class="timeline-item" role="listitem">
+                <div class="timeline-dot" aria-hidden="true" />
+                <div class="timeline-content">
+                  <div class="timeline-title">
+                    <strong>{study.degree}</strong>
+                  </div>
+                  <div class="muted">{study.org}</div>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </article>
+
+      <article class="card" aria-labelledby="cursos-title">
+        <h3 id="cursos-title">{t.education.coursesTitle}</h3>
+        <ul class="list">
+          {
+            t.education.courses.map((course) => (
+              <li>
+                <strong>{course.name}</strong>
+                <br />
+                <span class="muted">{course.meta}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>

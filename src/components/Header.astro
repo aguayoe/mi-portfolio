@@ -1,0 +1,55 @@
+---
+import type { Dict } from '../i18n/es';
+
+interface Props {
+  t: Dict;
+}
+const { t } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const switchHref = `${base}${t.switchHref}`;
+const otherLang = t.lang === 'es' ? 'en' : 'es';
+---
+
+<a class="skip-link" href="#contenido">{t.skip}</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="brand">
+      <p class="brand-title">{t.brandTitle}</p>
+      <p class="brand-sub">{t.brandSub}</p>
+    </div>
+
+    <div class="header-actions">
+      <a
+        class="lang-link"
+        href={switchHref}
+        hreflang={otherLang}
+        lang={otherLang}
+        aria-label={t.switchAria}
+        data-astro-reload
+        >{t.switchLabel}</a
+      >
+      <button
+        type="button"
+        class="icon-btn hamburger"
+        id="nav-toggle"
+        aria-controls="main-nav"
+        aria-expanded="false"
+        aria-label={t.menuOpen}
+      >
+        <span class="hamburger-lines" aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <nav class="main-nav" id="main-nav" aria-label={t.navLabel}>
+      <a href="#sobre-mi">{t.nav.about}</a>
+      <a href="#proyectos">{t.nav.projects}</a>
+      <a href="#publicaciones">{t.nav.publications}</a>
+      <a href="#trayectoria">{t.nav.experience}</a>
+      <a href="#formacion">{t.nav.education}</a>
+      <a href="#contacto" class="btn-primary">{t.nav.contact}</a>
+    </nav>
+  </div>
+
+  <div class="nav-overlay" id="nav-overlay" hidden></div>
+</header>

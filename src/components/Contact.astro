@@ -1,0 +1,70 @@
+---
+import type { Dict } from '../i18n/es';
+
+interface Props {
+  t: Dict;
+}
+const { t } = Astro.props;
+const f = t.contact.form;
+---
+
+<section id="contacto" class="section section-contact" aria-labelledby="contacto-title">
+  <div class="container">
+    <h2 id="contacto-title">{t.contact.title}</h2>
+
+    <div class="grid contact-grid">
+      <div class="card contact-card">
+        <p class="muted">
+          {t.contact.before}<a href={`mailto:${t.contact.email}`}>{t.contact.email}</a>{t.contact.after}
+        </p>
+
+        <form
+          id="contact-form"
+          class="contact-form"
+          method="GET"
+          data-email={t.contact.email}
+          data-msg-sending={f.sending}
+          data-msg-required={f.required}
+          data-msg-opened={f.opened}
+          data-msg-error={f.error}
+          data-msg-subject={f.subject}
+          data-msg-name={f.bodyName}
+          data-msg-email={f.bodyEmail}
+          data-msg-message={f.bodyMessage}
+        >
+          <label for="name">{f.name}</label>
+          <input id="name" name="name" type="text" autocomplete="name" required />
+
+          <label for="email">{f.email}</label>
+          <input id="email" name="email" type="email" autocomplete="email" required />
+
+          <label for="message">{f.message}</label>
+          <textarea id="message" name="message" rows="6" required></textarea>
+
+          <button type="submit" class="btn-primary">{f.submit}</button>
+          <div id="form-status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <aside class="card info-card" aria-label={t.contact.networksTitle}>
+        <h3>{t.contact.networksTitle}</h3>
+        <p class="muted social-list">
+          {
+            t.contact.networks.map((network, i) => (
+              <>
+                <a href={network.href} target="_blank" rel="noopener noreferrer">
+                  {network.label}
+                </a>
+                {i < t.contact.networks.length - 1 && (
+                  <>
+                    <br />
+                  </>
+                )}
+              </>
+            ))
+          }
+        </p>
+      </aside>
+    </div>
+  </div>
+</section>

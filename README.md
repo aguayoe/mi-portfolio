@@ -79,12 +79,26 @@ Está hecho como sitio **estático y sin frameworks** para mantenerlo rápido, s
 ---
 
 ## Run locally / Desarrollo local
-**Option A (VS Code + Live Server)**
-1. Open the repo in VS Code
-2. Install the extension **Live Server**
-3. Right click `index.html` → **Open with Live Server**
 
-**Option B (any local server)**
+Sitio construido con **Astro** (sitio estático, dos idiomas: ES en `/` y EN en `/en/`).
+Built with **Astro** (static site, two locales: ES at `/` and EN at `/en/`).
+
 ```bash
-python -m http.server 8000
-# then open http://localhost:8000
+npm install
+npm run dev       # http://localhost:4321/mi-portfolio/
+npm run build     # genera dist/
+npm run preview   # sirve dist/ en la misma ruta base
+```
+
+### Estructura / Structure
+- `src/pages/index.astro` (ES) y `src/pages/en/index.astro` (EN)
+- `src/components/` secciones de la página; `src/layouts/Layout.astro` cabecera `<head>`, metadatos y JSON-LD
+- `src/i18n/es.ts` y `src/i18n/en.ts` todo el contenido bilingüe
+- `src/styles/global.css` tokens de diseño y estilos
+- `src/assets/` fuentes autoalojadas (Inter y JetBrains Mono, OFL) e imágenes
+- `public/` avatar.webp (URL estable para Open Graph y JSON-LD)
+
+### Despliegue / Deployment
+GitHub Actions (`.github/workflows/deploy.yml`) construye y publica `dist/` en GitHub Pages.
+En **Settings → Pages → Source**, elige **GitHub Actions** (sustituye al despliegue desde rama).
+URL final: `https://aguayoe.github.io/mi-portfolio/` (no cambia).

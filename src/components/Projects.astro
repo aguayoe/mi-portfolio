@@ -1,0 +1,53 @@
+---
+import type { Dict } from '../i18n/es';
+
+interface Props {
+  t: Dict;
+}
+const { t } = Astro.props;
+---
+
+<section id="proyectos" class="section" aria-labelledby="proyectos-title">
+  <div class="container">
+    <div class="cat-head">
+      <h2 id="proyectos-title">{t.projects.title}</h2>
+      <p class="cat-meta">{t.projects.meta}</p>
+    </div>
+    <div class="table-wrap" role="region" aria-label={t.projects.regionLabel} tabindex="0">
+      <table class="catalog">
+        <caption class="sr-only">{t.projects.caption}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{t.projects.columns.project}</th>
+            <th scope="col">{t.projects.columns.org}</th>
+            <th scope="col">{t.projects.columns.tech}</th>
+            <th scope="col">{t.projects.columns.resource}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            t.projects.items.map((item) => (
+              <tr>
+                <td>
+                  <span class="name">{item.name}</span>
+                  <span class="desc">{item.desc}</span>
+                </td>
+                <td>{item.org}</td>
+                <td class="tech">{item.tech}</td>
+                <td>
+                  {item.url ? (
+                    <a href={item.url} target="_blank" rel="noopener noreferrer">
+                      {item.urlLabel || t.projects.repoLabel}
+                    </a>
+                  ) : (
+                    '—'
+                  )}
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

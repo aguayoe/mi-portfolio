@@ -1,0 +1,33 @@
+---
+import type { Dict } from '../i18n/es';
+
+interface Props {
+  t: Dict;
+}
+const { t } = Astro.props;
+---
+
+<section id="sobre-mi" class="section" aria-labelledby="sobre-mi-title">
+  <div class="container">
+    <h2 id="sobre-mi-title">{t.about.title}</h2>
+    <div class="card">
+      <p class="muted">{t.about.text}</p>
+
+      <div class="skills-grid">
+        <div class="skills-block">
+          <h3 class="skills-title">{t.about.skillsTitle}</h3>
+          <ul class="chips chips-purple" aria-label={t.about.skillsLabel}>
+            {t.about.skills.map((skill) => <li>{skill}</li>)}
+          </ul>
+        </div>
+
+        <div class="skills-block">
+          <h3 class="skills-title">{t.about.languagesTitle}</h3>
+          <ul class="chips chips-green" aria-label={t.about.languagesLabel}>
+            {t.about.languages.map((lang) => <li>{lang}</li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

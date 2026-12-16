@@ -1,0 +1,30 @@
+---
+import type { Dict } from '../i18n/es';
+
+interface Props {
+  t: Dict;
+}
+const { t } = Astro.props;
+---
+
+<section id="trayectoria" class="section" aria-labelledby="trayectoria-title">
+  <div class="container">
+    <h2 id="trayectoria-title">{t.experience.title}</h2>
+
+    <div class="grid two-col">
+      {
+        t.experience.items.map((job) => (
+          <article class="card">
+            <h3>{job.role}</h3>
+            <p class="muted">{job.when}</p>
+            <ul class="list">
+              {job.bullets.map((bullet) => (
+                <li>{bullet}</li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,18 @@
+---
+import type { Dict } from '../i18n/es';
+
+interface Props {
+  t: Dict;
+}
+const { t } = Astro.props;
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <p class="muted">
+      {t.footer.copy}<a href={t.footer.linkHref} target="_blank" rel="noopener noreferrer">{t.footer.linkLabel}</a>
+    </p>
+  </div>
+</footer>
+
+<a href="#inicio" class="scroll-top" id="scroll-top" aria-label={t.backTop}><span aria-hidden="true">↑</span></a>

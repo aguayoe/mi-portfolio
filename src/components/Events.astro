@@ -1,0 +1,33 @@
+---
+import type { Dict } from '../i18n/es';
+
+interface Props {
+  t: Dict;
+}
+const { t } = Astro.props;
+---
+
+<section id="eventos" class="section" aria-labelledby="eventos-title">
+  <div class="container">
+    <h2 id="eventos-title">{t.events.title}</h2>
+    <div class="card">
+      <ul class="list">
+        {
+          t.events.items.map((event) => (
+            <li>
+              <strong>{event.name}</strong> <span class="muted">· {event.when}</span>
+              {event.link && (
+                <>
+                  <br />
+                  <a href={event.link.href} target="_blank" rel="noopener noreferrer">
+                    {event.link.label}
+                  </a>
+                </>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
