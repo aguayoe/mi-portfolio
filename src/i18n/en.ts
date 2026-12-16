@@ -28,9 +28,9 @@ export const en: Dict = {
     skillsTitle: 'Skills',
     skillsLabel: 'Skills',
     skills: ['FAIR data', 'Semantic modelling and ontologies', 'Interoperability', 'Data integration / ETL', 'Spatial Data Infrastructures (SDI)', 'Reproducibility and documentation', 'Data analysis'],
-    languagesTitle: 'Programming languages',
-    languagesLabel: 'Programming languages',
-    languages: ['R', 'Python', 'SQL', 'Bash'],
+    languagesTitle: 'Development',
+    languagesLabel: 'Development',
+    languages: ['R', 'Python', 'SQL', 'Bash', 'Docker'],
   },
   projects: {
     title: 'Projects',
@@ -98,7 +98,7 @@ export const en: Dict = {
       {
         role: 'R&D Technician',
         org: 'CCHS-CSIC',
-        when: 'Dec 2024 – present',
+        when: 'Dec 2024 – present · Madrid (hybrid)',
         current: true,
         bullets: [
           'Transforming Digital Humanities resources into an open knowledge platform.',
@@ -110,7 +110,7 @@ export const en: Dict = {
       {
         role: 'Associate Scientist',
         org: 'CBGP (UPM-INIA-CSIC)',
-        when: 'Sep 2023 – Aug 2024',
+        when: 'Sep 2023 – Aug 2024 · Pozuelo de Alarcón (Madrid)',
         current: false,
         bullets: [
           'Work with standards and metadata (e.g. MIAPPE) and semantic resources/ontologies.',

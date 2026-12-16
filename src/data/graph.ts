@@ -43,6 +43,7 @@ export const graphNodes: GraphNode[] = [
   { id: 'python', type: 'skill', label: { es: 'Python', en: 'Python' }, desc: { es: 'Lenguaje de programación.', en: 'Programming language.' } },
   { id: 'r', type: 'skill', label: { es: 'R', en: 'R' }, desc: { es: 'Lenguaje de programación.', en: 'Programming language.' } },
   { id: 'bash', type: 'skill', label: { es: 'Bash', en: 'Bash' }, desc: { es: 'Automatización.', en: 'Automation.' } },
+  { id: 'docker', type: 'skill', label: { es: 'Docker', en: 'Docker' }, desc: { es: 'Contenedores y entornos reproducibles.', en: 'Containers and reproducible environments.' } },
 ];
 
 export const graphLinks: LinkTuple[] = [
@@ -79,4 +80,5 @@ export const graphLinks: LinkTuple[] = [
   ['cbgp', 'miappe', { es: 'usa el estándar', en: 'uses the standard' }],
   ['fair', 'interop', { es: 'incluye', en: 'includes' }],
   ['rdf', 'onto', { es: 'se describe con', en: 'is described with' }],
+  ['elena', 'docker', { es: 'usa', en: 'uses' }],
 ];

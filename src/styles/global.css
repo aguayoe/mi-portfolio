@@ -389,7 +389,7 @@ table.catalog td a{font-family:var(--font-mono);font-size:0.82rem;overflow-wrap:
 .xp-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 16px;margin-bottom:8px}
 .xp-head h3{margin:0;font-size:1.12rem;font-weight:650}
 .xp-org{color:var(--muted);font-weight:500}
-.xp-when{margin:0;font-family:var(--font-mono);font-size:0.78rem;color:var(--muted);white-space:nowrap}
+.xp-when{margin:0;font-family:var(--font-mono);font-size:0.78rem;color:var(--muted)}
 .xp-current{color:var(--accent)}
 .xp-tags{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .xp-tags li{font-family:var(--font-mono);font-size:0.74rem;color:var(--muted);border:1px solid var(--border);border-radius:6px;padding:3px 8px}

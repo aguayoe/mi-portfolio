@@ -26,9 +26,9 @@ export const es = {
     skillsTitle: 'Competencias',
     skillsLabel: 'Competencias',
     skills: ['Datos FAIR', 'Modelado semántico y ontologías', 'Interoperabilidad', 'Integración de datos / ETL', 'Infraestructuras de Datos Espaciales (IDE)', 'Reproducibilidad y documentación', 'Análisis de datos'],
-    languagesTitle: 'Lenguajes de programación',
-    languagesLabel: 'Lenguajes de programación',
-    languages: ['R', 'Python', 'SQL', 'Bash'],
+    languagesTitle: 'Desarrollo',
+    languagesLabel: 'Desarrollo',
+    languages: ['R', 'Python', 'SQL', 'Bash', 'Docker'],
   },
   projects: {
     title: 'Proyectos',
@@ -96,7 +96,7 @@ export const es = {
       {
         role: 'Técnico I+D',
         org: 'CCHS-CSIC',
-        when: 'dic. 2024 – actual',
+        when: 'dic. 2024 – actual · Madrid (híbrido)',
         current: true,
         bullets: [
           'Transformación de recursos de Humanidades Digitales hacia una plataforma de conocimiento abierto.',
@@ -108,7 +108,7 @@ export const es = {
       {
         role: 'Associate Scientist',
         org: 'CBGP (UPM-INIA-CSIC)',
-        when: 'sept. 2023 – ago. 2024',
+        when: 'sept. 2023 – ago. 2024 · Pozuelo de Alarcón (Madrid)',
         current: false,
         bullets: [
           'Trabajo con estándares y metadatos (p. ej. MIAPPE) y recursos semánticos/ontologías.',
