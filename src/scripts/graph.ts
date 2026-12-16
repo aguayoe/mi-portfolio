@@ -277,11 +277,27 @@ export function initKnowledgeGraph(): void {
     ctx!.font = `500 12.5px ${bodyFont}`;
     ctx!.textBaseline = 'middle';
     ctx!.textAlign = 'start';
-    for (const n of order) {
+    // Front-most and most important labels win; a label overlapping one already
+    // placed is skipped for this frame (it reappears as the graph rotates).
+    const PRIORITY: Record<NodeType, number> = { person: 0, project: 1, pub: 2, org: 3, skill: 4 };
+    const placed: { x: number; y: number; w: number; h: number }[] = [];
+    const labelOrder = [...nodes].sort((a, b) =>
+      a === f ? -1 : b === f ? 1 : PRIORITY[a.type] - PRIORITY[b.type] || a.pz - b.pz,
+    );
+    for (const n of labelOrder) {
       const act = isActive(n);
       if (!act || !(ALWAYS_LABEL.has(n.type) || f || filter)) continue;
-      ctx!.globalAlpha = n.pz > 0.55 && !f ? 0.55 : 1;
-      haloText(label(n), n.px + RADIUS[n.type] * n.ps + 6, n.py, TEXT);
+      const text = label(n);
+      const gap = RADIUS[n.type] * n.ps + 6;
+      const w = ctx!.measureText(text).width;
+      // Keep labels inside the canvas: flip to the left side near the right edge.
+      const flip = n.px + gap + w > W - 8;
+      const x = flip ? n.px - gap - w : n.px + gap;
+      const box = { x: x - 3, y: n.py - 9, w: w + 6, h: 18 };
+      if (n !== f && placed.some((p) => box.x < p.x + p.w && box.x + box.w > p.x && box.y < p.y + p.h && box.y + box.h > p.y)) continue;
+      placed.push(box);
+      ctx!.globalAlpha = n.pz > 0.55 && !f ? 0.6 : 1;
+      haloText(text, x, n.py, TEXT);
     }
 
     // Predicates on the focused node's edges.

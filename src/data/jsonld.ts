@@ -12,7 +12,7 @@ export const personLd = {
     { '@type': 'CollegeOrUniversity', name: 'Universidad Autónoma de Madrid (UAM)' },
     { '@type': 'CollegeOrUniversity', name: 'Universidad de Murcia' },
   ],
-  knowsAbout: ['FAIR data', 'Interoperabilidad', 'Ontologías', 'Modelado semántico', 'ETL', 'Ciencia abierta', 'Infraestructuras de Datos Espaciales', 'RAG', 'Python', 'R', 'SQL', 'Bash', 'Docker'],
+  knowsAbout: ['FAIR data', 'Interoperabilidad', 'Ontologías', 'Modelado semántico', 'ETL', 'Ciencia abierta', 'Infraestructuras de Datos Espaciales', 'RAG', 'Python', 'R', 'SQL', 'Bash', 'Docker', 'SPARQL', 'OWL', 'Humanidades Digitales', 'Ingeniería de ontologías'],
   sameAs: [
     'https://github.com/aguayoe',
     'https://www.linkedin.com/in/elenaguayo/',

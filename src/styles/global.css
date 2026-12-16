@@ -418,8 +418,8 @@ table.catalog td a{font-family:var(--font-mono);font-size:0.82rem;overflow-wrap:
 .agenda li:last-child{border-bottom:0;padding-bottom:0}
 .agenda-when{margin:2px 0 0;font-family:var(--font-mono);font-size:0.78rem;color:var(--muted)}
 .agenda h3{margin:0 0 6px;font-size:1.05rem;font-weight:600}
-.agenda-kind{display:inline-block;margin:0 0 8px;font-family:var(--font-mono);font-size:0.72rem;color:var(--accent);border:1px solid rgba(34,211,238,0.35);border-radius:6px;padding:2px 8px}
-.agenda-link{font-weight:600}
+.agenda-kind{display:inline-block;margin:0 0 10px;font-family:var(--font-mono);font-size:0.72rem;color:var(--accent);border:1px solid rgba(34,211,238,0.35);border-radius:6px;padding:2px 8px}
+.agenda-link{display:block;width:fit-content;font-weight:600}
 @media (max-width:900px){
   .publication-card{grid-template-columns:1fr}
   .agenda li{grid-template-columns:1fr;gap:4px}

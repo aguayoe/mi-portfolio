@@ -19,6 +19,7 @@ type LinkTuple = [from: string, to: string, pred: Record<Locale, string>];
 export const graphNodes: GraphNode[] = [
   { id: 'elena', type: 'person', label: { es: 'Elena Aguayo', en: 'Elena Aguayo' }, desc: { es: 'Técnico I+D en CCHS-CSIC. Datos FAIR, ciencia abierta y Humanidades Digitales.', en: 'R&D Technician at CCHS-CSIC. FAIR data, open science and Digital Humanities.' }, href: '#sobre-mi' },
   { id: 'p-plat', type: 'project', label: { es: 'Plataforma de Conocimiento Abierto', en: 'Open Knowledge Platform' }, desc: { es: 'Transformación de recursos de Humanidades Digitales hacia una plataforma de conocimiento abierto, con foco en interoperabilidad, gobernanza y reutilización.', en: 'Transforming Digital Humanities resources into an open knowledge platform focused on interoperability, governance and reuse.' }, href: '#proyectos' , short: { es: 'Plataforma abierta', en: 'Open platform' }, },
+  { id: 'p-onto', type: 'project', label: { es: 'Ontología del objeto arqueológico', en: 'Archaeological object ontology' }, desc: { es: 'Ontología OWL del objeto arqueológico generada con LLMs a partir de preguntas de competencia, alineada con CIDOC-CRM/CRMarchaeo, PROV-O, GeoSPARQL y OWL-Time.', en: 'OWL ontology of the archaeological object generated with LLMs from competency questions, aligned with CIDOC-CRM/CRMarchaeo, PROV-O, GeoSPARQL and OWL-Time.' }, href: '#proyectos', short: { es: 'Ontología', en: 'Ontology' } },
   { id: 'p-rag', type: 'project', label: { es: 'Sistema RAG arqueológico', en: 'Archaeological RAG system' }, desc: { es: 'RAG sobre un corpus de 525 PDFs de IDEArq con Weaviate, LangChain/LangGraph y evaluación con RAGAs.', en: 'RAG over a 525-PDF corpus from IDEArq with Weaviate, LangChain/LangGraph and evaluation with RAGAs.' }, href: '#proyectos' , short: { es: 'RAG arqueológico', en: 'Archaeological RAG' }, },
   { id: 'p-fair', type: 'project', label: { es: 'FAIRificación de germoplasma', en: 'Germplasm FAIRification' }, desc: { es: 'Mapeo a ontologías y transformación a RDF con YARRRML para el Banco de Germoplasma BGV-UPM.', en: 'Ontology mapping and RDF transformation with YARRRML for the BGV-UPM Germplasm Bank.' }, href: '#proyectos' , short: { es: 'FAIRificación', en: 'FAIRification' }, },
   { id: 'pub-flair', type: 'pub', label: { es: 'FLAIR-GG · Scientific Data', en: 'FLAIR-GG · Scientific Data' }, desc: { es: 'The FLAIR-GG federated network of FAIR germplasm data resources (Nature Portfolio).', en: 'The FLAIR-GG federated network of FAIR germplasm data resources (Nature Portfolio).' }, href: '#publicaciones' , short: { es: 'FLAIR-GG', en: 'FLAIR-GG' }, },
@@ -45,6 +46,7 @@ export const graphNodes: GraphNode[] = [
   { id: 'python', type: 'skill', label: { es: 'Python', en: 'Python' }, desc: { es: 'Lenguaje de programación.', en: 'Programming language.' } },
   { id: 'r', type: 'skill', label: { es: 'R', en: 'R' }, desc: { es: 'Lenguaje de programación.', en: 'Programming language.' } },
   { id: 'bash', type: 'skill', label: { es: 'Bash', en: 'Bash' }, desc: { es: 'Automatización.', en: 'Automation.' } },
+  { id: 'cidoc', type: 'skill', label: { es: 'CIDOC-CRM', en: 'CIDOC-CRM' }, desc: { es: 'Modelo de referencia para patrimonio cultural (y su extensión CRMarchaeo).', en: 'Reference model for cultural heritage (and its CRMarchaeo extension).' } },
   { id: 'docker', type: 'skill', label: { es: 'Docker', en: 'Docker' }, desc: { es: 'Contenedores y entornos reproducibles.', en: 'Containers and reproducible environments.' } },
 ];
 
@@ -83,4 +85,9 @@ export const graphLinks: LinkTuple[] = [
   ['fair', 'interop', { es: 'incluye', en: 'includes' }],
   ['rdf', 'onto', { es: 'se describe con', en: 'is described with' }],
   ['elena', 'docker', { es: 'usa', en: 'uses' }],
+  ['elena', 'p-onto', { es: 'desarrolla', en: 'develops' }],
+  ['p-onto', 'cchs', { es: 'se desarrolla en', en: 'is developed at' }],
+  ['p-onto', 'onto', { es: 'produce', en: 'produces' }],
+  ['p-onto', 'rdf', { es: 'usa', en: 'uses' }],
+  ['p-onto', 'cidoc', { es: 'se alinea con', en: 'aligns with' }],
 ];
