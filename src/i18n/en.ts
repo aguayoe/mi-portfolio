@@ -184,7 +184,7 @@ export const en: Dict = {
         theme: "AI and data science",
         items: [
           { name: "Bootcamp in Data & AI Applied to Research", issuer: "UpgradeHub", when: "Oct 2026 – Mar 2027", ongoing: true },
-          { name: "CSIC Summer School: AI and Open Knowledge", issuer: "CSIC", when: "Jul 2026", ongoing: false },
+          { name: "CSIC Summer School: AI and Open Knowledge", issuer: "CSIC", when: "Jun 2026", ongoing: false },
           { name: "Generative AI Essentials on AWS", issuer: "AWS", when: "May 2026", ongoing: false },
           { name: "Momentum Winter School — Data Science & AI", issuer: "CSIC", when: "Jan 2026", ongoing: false },
         ],
