@@ -9,7 +9,7 @@ const { t } = Astro.props;
 const g = t.graph;
 const lang = t.lang as 'es' | 'en';
 
-const weights = { person: 14, project: 8, pub: 7, org: 6, skill: 3.5 };
+const weights = { person: 16, project: 10, pub: 9, org: 8, skill: 5 };
 const nodes = graphNodes.map((n) => ({ id: n.id, type: n.type, label: n.label[lang], desc: n.desc[lang], href: n.href }));
 const links = graphLinks.map(([from, to, pred]) => ({ source: from, target: to, pred: pred[lang] }));
 const byId = Object.fromEntries(nodes.map((n) => [n.id, n]));
@@ -18,7 +18,7 @@ const payload = { nodes, links, weights, types: g.types, goSection: g.goSection 
 // Escape "<" so the JSON payload can never terminate its script tag.
 const payloadJson = JSON.stringify(payload).replace(/</g, '\\u003c');
 
-const filterDots: Record<string, string> = { project: '#22d3ee', pub: '#e6eef3', org: '#a7f3d0', skill: '#a8b3bf' };
+const filterDots: Record<string, string> = { project: '#22d3ee', pub: '#e6eef3', org: '#a7f3d0', skill: '#fbbf24' };
 const filters = [
   { key: '', label: g.filters.all },
   { key: 'project', label: g.filters.project },

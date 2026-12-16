@@ -167,7 +167,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 
 .hero{padding:64px 0 36px}
 .hero-inner{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:34px;align-items:center;}
-.hero-text h1{margin:0 0 12px 0;font-size: clamp(2.2rem, 5vw, 3.3rem);line-height: 1.08;letter-spacing: -0.025em;font-weight: 650;}
+.hero-head{display:flex;align-items:center;gap:18px;margin:0 0 14px}
+.hero-avatar{width:96px;height:96px;flex:none;border-radius:50%;object-fit:cover;border:1px solid var(--border);box-shadow:var(--shadow)}
+.hero-text h1{margin:0;font-size: clamp(2.2rem, 5vw, 3.3rem);line-height: 1.08;letter-spacing: -0.025em;font-weight: 650;}
 .lead{margin: 0 0 10px 0;font-size: 1.06rem;}
 .muted{color:var(--muted)}
 
@@ -360,6 +362,8 @@ table.catalog td a{font-family:var(--font-mono);font-size:0.82rem;overflow-wrap:
 .kg-text ul{list-style:none;margin:8px 0 0;padding:0;columns:2;column-gap:24px;font-family:var(--font-mono);font-size:0.74rem;line-height:1.6}
 .kg-text li{break-inside:avoid;margin-bottom:4px}
 @media (max-width:900px){
+  .hero-avatar{width:72px;height:72px}
+  .hero-head{gap:14px}
   .kg-canvas{height:420px;min-height:320px}
   .kg-text ul{columns:1}
 }

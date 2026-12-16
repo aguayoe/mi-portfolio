@@ -34,7 +34,7 @@ const COLORS: Record<NodeType, string> = {
   project: '#22d3ee',
   pub: '#e6eef3',
   org: '#a7f3d0',
-  skill: '#a8b3bf',
+  skill: '#fbbf24',
 };
 
 function rgba(hex: string, alpha: number): string {
@@ -93,7 +93,7 @@ export function initKnowledgeGraph(): void {
   function refreshStyles(): void {
     if (!graph) return;
     const dimmed = !!(focusNode() || filter);
-    graph.nodeColor((n: KNode) => (matches(n) ? COLORS[n.type] : rgba(COLORS[n.type], 0.14)));
+    graph.nodeColor((n: KNode) => (matches(n) ? COLORS[n.type] : rgba(COLORS[n.type], 0.22)));
     graph.linkColor((l: KLink) => {
       if (!dimmed) return 'rgba(168,179,191,0.45)';
       return linkActive(l) ? '#22d3ee' : 'rgba(168,179,191,0.12)';
@@ -202,18 +202,18 @@ export function initKnowledgeGraph(): void {
           .showNavInfo(false)
           .graphData(payload)
           .nodeVal((n: KNode) => payload.weights[n.type] ?? 4)
-          .nodeRelSize(4)
+          .nodeRelSize(5)
           .nodeResolution(12)
           .nodeOpacity(1)
           .nodeLabel((n: KNode) => n.label)
-          .nodeColor((n: KNode) => (matches(n) ? COLORS[n.type] : rgba(COLORS[n.type], 0.14)))
+          .nodeColor((n: KNode) => (matches(n) ? COLORS[n.type] : rgba(COLORS[n.type], 0.22)))
           .linkColor(() => 'rgba(168,179,191,0.45)')
           .linkWidth(() => 0.4)
           .linkResolution(6)
           .enableNodeDrag(false)
-          .warmupTicks(reduced ? 80 : 0)
-          .cooldownTicks(reduced ? 0 : Infinity)
-          .cooldownTime(reduced ? 0 : 12000)
+          .warmupTicks(reduced ? 80 : 40)
+          .cooldownTicks(reduced ? 0 : 90)
+          .cooldownTime(reduced ? 0 : 3000)
           .onNodeHover((node: KNode | null) => {
             host!.style.cursor = node ? 'pointer' : 'grab';
             if ((hovered?.id ?? null) !== (node?.id ?? null)) {
@@ -225,11 +225,13 @@ export function initKnowledgeGraph(): void {
           .onBackgroundClick(() => select(null));
 
         let fitted = false;
-        g.onEngineStop(() => {
+        const fit = () => {
           if (fitted) return;
           fitted = true;
-          g.zoomToFit(reduced ? 0 : 600, 40);
-        });
+          g.zoomToFit(reduced ? 0 : 500, 42);
+        };
+        g.onEngineStop(fit);
+        window.setTimeout(fit, 1200);
 
         if (typeof ResizeObserver !== 'undefined') {
           new ResizeObserver(() => {
