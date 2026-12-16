@@ -46,9 +46,13 @@ export function initAmphoras(): void {
   document.querySelectorAll<HTMLCanvasElement>('canvas[data-amphora]').forEach((cv) => {
     const ctx = cv.getContext('2d');
     if (!ctx) return;
-    const pts = buildPoints(520);
+    const pts = buildPoints(900);
     let rot = 0.5;
+    let speed = 0.0009;
     let visible = true;
+    let clock = 0;
+    cv.addEventListener('pointerenter', () => (speed = 0.0026));
+    cv.addEventListener('pointerleave', () => (speed = 0.0009));
     const draw = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const W = cv.clientWidth;
@@ -57,17 +61,27 @@ export function initAmphoras(): void {
         cv.width = Math.round(W * dpr);
         cv.height = Math.round(H * dpr);
       }
-      const S = Math.min(W, H) * 0.46;
+      const S = Math.min(W, H) * 0.44;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, W, H);
       const c = Math.cos(rot);
       const s = Math.sin(rot);
-      for (const p of pts) {
+      // Tilt towards the viewer so the turn reads clearly on a body of revolution.
+      const tilt = 0.32 + Math.sin(clock * 0.0007) * 0.08;
+      const ct = Math.cos(tilt);
+      const st = Math.sin(tilt);
+      for (let i = 0; i < pts.length; i++) {
+        const p = pts[i];
         const X = p.x * c - p.z * s;
-        const Z = p.x * s + p.z * c;
-        ctx.globalAlpha = 0.45 + 0.55 * (1 - (Z + 0.5));
+        let Z = p.x * s + p.z * c;
+        const Y = p.y * ct - Z * st;
+        Z = p.y * st + Z * ct;
+        const k = 2.6 / (2.6 + Z);
+        const twinkle = 0.75 + 0.25 * Math.sin(clock * 0.004 + i * 1.7);
+        ctx.globalAlpha = (0.35 + 0.65 * (1 - (Z + 0.5))) * twinkle;
         ctx.fillStyle = mix((p.y + 1) / 2);
-        ctx.fillRect(W / 2 + X * S - 0.6, H / 2 - p.y * S - 0.6, 1.2, 1.2);
+        const size = 1.5 * k;
+        ctx.fillRect(W / 2 + X * S * k - size / 2, H / 2 - Y * S * k - size / 2, size, size);
       }
       ctx.globalAlpha = 1;
     };
@@ -81,7 +95,8 @@ export function initAmphoras(): void {
       const dt = Math.min(64, now - last);
       last = now;
       if (visible) {
-        rot += dt * 0.0006;
+        rot += dt * speed;
+        clock += dt;
         draw();
       }
       requestAnimationFrame(loop);

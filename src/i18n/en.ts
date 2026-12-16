@@ -228,13 +228,13 @@ export const en: Dict = {
         links: [{ label: 'digital.CSIC', href: 'https://hdl.handle.net/10261/450351' }],
       },
       {
-        when: 'Nov 2026',
+        when: '11–13 Nov 2026',
         kind: 'Talk',
         type: 'talk',
         event: 'Iberian Conference on Spatial Data Infrastructures (JIIDE) 2026',
         title: null,
         note: 'Progress of the RAG system; follow-up to the JIIDE 2025 talk.',
-        links: [{ label: 'digital.CSIC', href: 'https://hdl.handle.net/10261/450085' }],
+        links: [{ label: 'Zenodo', href: 'https://doi.org/10.5281/zenodo.24305321' }, { label: 'digital.CSIC', href: 'https://hdl.handle.net/10261/450085' }],
       },
       {
         when: '5 Nov 2026 · online',
@@ -270,7 +270,7 @@ export const en: Dict = {
         event: 'Iberian Conference on Spatial Data Infrastructures (JIIDE) 2025',
         title: null,
         note: null,
-        links: [{ label: 'Slides (PDF)', href: 'https://www.idee.es/resources/presentaciones/JIIDE25/Presentaciones/82.pdf' }],
+        links: [{ label: 'Zenodo', href: 'https://doi.org/10.5281/zenodo.17788760' }, { label: 'Slides (PDF)', href: 'https://www.idee.es/resources/presentaciones/JIIDE25/Presentaciones/82.pdf' }],
       },
       {
         when: 'Jul 2021',

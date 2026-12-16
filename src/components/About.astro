@@ -47,19 +47,19 @@ const legend = [...st.layers].reverse();
         </button>
         <div class="stack-scene" aria-hidden="true">
           <div class="stack-inner">
-            <div class="stack-layer stack-l1">
+            <div class="stack-layer stack-l1" data-layer="0">
               <span>{st.layers[0].n} · {st.layers[0].short}</span>
               <svg viewBox="0 0 100 100"><g fill="none" stroke="#fbbf24" stroke-opacity=".8"><rect x="12" y="18" width="76" height="64" rx="4"></rect><path d="M12 34h76M12 50h76M12 66h76M38 18v64M64 18v64"></path></g></svg>
             </div>
-            <div class="stack-layer stack-l2">
+            <div class="stack-layer stack-l2" data-layer="1">
               <span>{st.layers[1].n} · {st.layers[1].short}</span>
               <svg viewBox="0 0 100 100"><g fill="#a7f3d0"><circle cx="22" cy="50" r="7"></circle><circle cx="78" cy="50" r="7"></circle></g><path d="M29 50h40" stroke="#a7f3d0" stroke-width="2"></path><path d="M64 45l6 5-6 5" fill="none" stroke="#a7f3d0" stroke-width="2"></path></svg>
             </div>
-            <div class="stack-layer stack-l3">
+            <div class="stack-layer stack-l3" data-layer="2">
               <span>{st.layers[2].n} · {st.layers[2].short}</span>
               <svg viewBox="0 0 100 100"><g stroke="#22d3ee" stroke-opacity=".7"><path d="M50 50L22 28M50 50L80 30M50 50L26 76M50 50L78 74M22 28L80 30M26 76L78 74"></path></g><g fill="#22d3ee"><circle cx="50" cy="50" r="7"></circle><circle cx="22" cy="28" r="5"></circle><circle cx="80" cy="30" r="5"></circle><circle cx="26" cy="76" r="5"></circle><circle cx="78" cy="74" r="5"></circle></g></svg>
             </div>
-            <div class="stack-layer stack-l4">
+            <div class="stack-layer stack-l4" data-layer="3">
               <span>{st.layers[3].n} · {st.layers[3].short}</span>
               <svg viewBox="0 0 100 100"><g fill="none" stroke="#e9d5ff" stroke-opacity=".85"><rect x="18" y="22" width="64" height="16" rx="4"></rect><rect x="18" y="44" width="64" height="16" rx="4"></rect><rect x="18" y="66" width="64" height="16" rx="4"></rect></g></svg>
             </div>
@@ -68,8 +68,8 @@ const legend = [...st.layers].reverse();
         <figcaption>
           <ol class="stack-legend">
             {
-              legend.map((layer) => (
-                <li>
+              legend.map((layer, i) => (
+                <li data-legend={String(legend.length - 1 - i)}>
                   <b>{layer.n}</b> {layer.text}
                 </li>
               ))
@@ -98,6 +98,31 @@ const legend = [...st.layers].reverse();
       set(!fig.classList.contains('is-open'));
     });
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Hovering a layer lifts it and highlights its legend line.
+    const legendItems = Array.from(fig.querySelectorAll<HTMLElement>('[data-legend]'));
+    fig.querySelectorAll<HTMLElement>('[data-layer]').forEach((layer) => {
+      const idx = layer.dataset.layer;
+      const toggle = (on: boolean) => {
+        layer.classList.toggle('is-hover', on);
+        legendItems.forEach((li) => li.classList.toggle('is-hover', on && li.dataset.legend === idx));
+      };
+      layer.addEventListener('pointerenter', () => toggle(true));
+      layer.addEventListener('pointerleave', () => toggle(false));
+    });
+    // The whole stack tilts towards the pointer.
+    if (!reduced) {
+      fig.addEventListener('pointermove', (e) => {
+        const r = fig.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        fig.style.setProperty('--tilt-z', `${(x * 16).toFixed(2)}deg`);
+        fig.style.setProperty('--tilt-x', `${(-y * 12).toFixed(2)}deg`);
+      });
+      fig.addEventListener('pointerleave', () => {
+        fig.style.setProperty('--tilt-z', '0deg');
+        fig.style.setProperty('--tilt-x', '0deg');
+      });
+    }
     if (!reduced && typeof IntersectionObserver !== 'undefined') {
       set(false);
       new IntersectionObserver(

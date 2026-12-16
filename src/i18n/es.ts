@@ -226,13 +226,13 @@ export const es = {
         links: [{ label: 'digital.CSIC', href: 'https://hdl.handle.net/10261/450351' }],
       },
       {
-        when: 'nov. 2026',
+        when: '11–13 nov. 2026',
         kind: 'Ponencia',
         type: 'talk',
         event: 'Jornadas Ibéricas de Infraestructuras de Datos Espaciales (JIIDE) 2026',
         title: null,
         note: 'Avances del sistema RAG; continuación de la ponencia de JIIDE 2025.',
-        links: [{ label: 'digital.CSIC', href: 'https://hdl.handle.net/10261/450085' }],
+        links: [{ label: 'Zenodo', href: 'https://doi.org/10.5281/zenodo.24305321' }, { label: 'digital.CSIC', href: 'https://hdl.handle.net/10261/450085' }],
       },
       {
         when: '5 nov. 2026 · en línea',
@@ -268,7 +268,7 @@ export const es = {
         event: 'Jornadas Ibéricas de Infraestructuras de Datos Espaciales (JIIDE) 2025',
         title: null,
         note: null,
-        links: [{ label: 'Presentación (PDF)', href: 'https://www.idee.es/resources/presentaciones/JIIDE25/Presentaciones/82.pdf' }],
+        links: [{ label: 'Zenodo', href: 'https://doi.org/10.5281/zenodo.17788760' }, { label: 'Presentación (PDF)', href: 'https://www.idee.es/resources/presentaciones/JIIDE25/Presentaciones/82.pdf' }],
       },
       {
         when: 'jul. 2021',
