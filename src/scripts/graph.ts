@@ -95,10 +95,10 @@ export function initKnowledgeGraph(): void {
     const dimmed = !!(focusNode() || filter);
     graph.nodeColor((n: KNode) => (matches(n) ? COLORS[n.type] : rgba(COLORS[n.type], 0.22)));
     graph.linkColor((l: KLink) => {
-      if (!dimmed) return 'rgba(168,179,191,0.45)';
-      return linkActive(l) ? '#22d3ee' : 'rgba(168,179,191,0.12)';
+      if (!dimmed) return 'rgba(203,213,225,0.85)';
+      return linkActive(l) ? '#22d3ee' : 'rgba(203,213,225,0.22)';
     });
-    graph.linkWidth((l: KLink) => (dimmed && linkActive(l) ? 1.1 : 0.4));
+    graph.linkWidth((l: KLink) => (dimmed ? (linkActive(l) ? 1.6 : 0.5) : 1));
   }
 
   function relationsOf(n: KNode) {
@@ -207,8 +207,8 @@ export function initKnowledgeGraph(): void {
           .nodeOpacity(1)
           .nodeLabel((n: KNode) => n.label)
           .nodeColor((n: KNode) => (matches(n) ? COLORS[n.type] : rgba(COLORS[n.type], 0.22)))
-          .linkColor(() => 'rgba(168,179,191,0.45)')
-          .linkWidth(() => 0.4)
+          .linkColor(() => 'rgba(203,213,225,0.85)')
+          .linkWidth(() => 1)
           .linkResolution(6)
           .enableNodeDrag(false)
           .warmupTicks(reduced ? 80 : 40)

@@ -5,25 +5,31 @@ interface Props {
   t: Dict;
 }
 const { t } = Astro.props;
+const ev = t.events;
 ---
 
 <section id="eventos" class="section" aria-labelledby="eventos-title">
   <div class="container">
-    <h2 id="eventos-title">{t.events.title}</h2>
+    <div class="cat-head">
+      <h2 id="eventos-title">{ev.title}</h2>
+      <p class="cat-meta">{ev.meta}</p>
+    </div>
+
     <div class="card">
-      <ul class="list">
+      <ul class="agenda">
         {
-          t.events.items.map((event) => (
+          ev.items.map((item) => (
             <li>
-              <strong>{event.name}</strong> <span class="muted">· {event.when}</span>
-              {event.link && (
-                <>
-                  <br />
-                  <a href={event.link.href} target="_blank" rel="noopener noreferrer">
-                    {event.link.label}
+              <p class="agenda-when">{item.when}</p>
+              <div>
+                <h3>{item.name}</h3>
+                <p class="agenda-kind">{item.kind}</p>
+                {item.link && (
+                  <a class="agenda-link" href={item.link.href} target="_blank" rel="noopener noreferrer">
+                    {item.link.label}
                   </a>
-                </>
-              )}
+                )}
+              </div>
             </li>
           ))
         }

@@ -5,26 +5,31 @@ interface Props {
   t: Dict;
 }
 const { t } = Astro.props;
+const edu = t.education;
 ---
 
 <section id="formacion" class="section" aria-labelledby="formacion-title">
   <div class="container">
-    <h2 id="formacion-title">{t.education.title}</h2>
+    <div class="cat-head">
+      <h2 id="formacion-title">{edu.title}</h2>
+      <p class="cat-meta">{edu.meta}</p>
+    </div>
 
     <div class="grid two-col">
       <article class="card" aria-labelledby="estudios-title">
-        <h3 id="estudios-title">{t.education.studiesTitle}</h3>
+        <h3 id="estudios-title">{edu.studiesTitle}</h3>
 
         <div class="timeline" role="list">
           {
-            t.education.studies.map((study) => (
+            edu.studies.map((study) => (
               <div class="timeline-item" role="listitem">
                 <div class="timeline-dot" aria-hidden="true" />
                 <div class="timeline-content">
                   <div class="timeline-title">
                     <strong>{study.degree}</strong>
                   </div>
-                  <div class="muted">{study.org}</div>
+                  <div class="muted">{study.school}</div>
+                  <div class="study-when">{study.when}</div>
                 </div>
               </div>
             ))
@@ -33,18 +38,23 @@ const { t } = Astro.props;
       </article>
 
       <article class="card" aria-labelledby="cursos-title">
-        <h3 id="cursos-title">{t.education.coursesTitle}</h3>
-        <ul class="list">
-          {
-            t.education.courses.map((course) => (
-              <li>
-                <strong>{course.name}</strong>
-                <br />
-                <span class="muted">{course.meta}</span>
-              </li>
-            ))
-          }
-        </ul>
+        <h3 id="cursos-title">{edu.coursesTitle}</h3>
+
+        {
+          edu.courses.map((group) => (
+            <div class="course-group">
+              <h4 class="course-issuer">{group.issuer}</h4>
+              <ul class="courses">
+                {group.items.map((course) => (
+                  <li>
+                    <span class="course-name">{course.name}</span>
+                    {course.when && <span class="course-when">{course.when}</span>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
       </article>
     </div>
   </div>

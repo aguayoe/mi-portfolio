@@ -251,9 +251,6 @@ table.catalog td a{font-family:var(--font-mono);font-size:0.82rem;overflow-wrap:
 .two-col{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 .publications-grid{grid-template-columns: 1fr;}
-.publication-card--vertical{display:grid;grid-template-columns: 1fr;gap: 16px;}
-.publication-media img{width:100%;height:auto;border-radius: 14px;border: 1px solid var(--border);display:block;}
-.publication-links a{font-weight: 650;}
 
 .timeline{position: relative;margin-top: 10px;padding-left: 18px;}
 .timeline::before{content:"";position:absolute;left: 6px;top: 4px;bottom: 4px;width: 2px;background: rgba(56,189,248,0.35);border-radius: 2px;}
@@ -333,10 +330,6 @@ table.catalog td a{font-family:var(--font-mono);font-size:0.82rem;overflow-wrap:
   body.nav-open #nav-overlay{display:block}
 }
 
-/* Step 1: mono metadata accents */
-.timeline-item .muted,
-.publication-links,
-.list .muted{font-family: var(--font-mono);font-size: 0.82rem}
 
 /* Step 4: knowledge graph in the hero (design 03, lazy three.js / 3d-force-graph) */
 .kg-wrap{position:relative;margin:0;min-width:0}
@@ -366,4 +359,68 @@ table.catalog td a{font-family:var(--font-mono);font-size:0.82rem;overflow-wrap:
   .hero-head{gap:14px}
   .kg-canvas{height:420px;min-height:320px}
   .kg-text ul{columns:1}
+}
+
+/* Step 5: publications, experience timeline, education groups, events agenda */
+.publication-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.publication-media img{width:100%;height:auto;border-radius:14px;border:1px solid var(--border);display:block;background:#fff}
+.publication-venue{margin:0 0 8px;font-family:var(--font-mono);font-size:0.76rem;letter-spacing:0.04em;color:var(--accent)}
+.publication-body h3{margin:0 0 10px;font-size:1.35rem;line-height:1.25;font-weight:650}
+.publication-body h3 a{color:var(--text);text-decoration:none}
+.publication-body h3 a:hover{text-decoration:underline;text-underline-offset:4px}
+.publication-doi{margin:12px 0 6px;font-family:var(--font-mono);font-size:0.8rem;color:var(--muted)}
+.publication-doi .doi-label{color:var(--accent);letter-spacing:0.06em}
+.publication-links{margin:0 0 14px;font-size:0.92rem}
+.publication-links a{font-weight:600}
+.pub-cite{font-size:0.86rem;color:var(--muted)}
+.pub-cite summary{cursor:pointer;min-height:32px;display:inline-flex;align-items:center;color:var(--text);font-weight:500}
+.pub-cite pre{margin:8px 0 0;padding:12px 14px;background:rgba(0,0,0,0.25);border:1px solid var(--border);border-radius:10px;font-family:var(--font-mono);font-size:0.76rem;line-height:1.55;overflow-x:auto;white-space:pre;color:var(--text)}
+.pub-cite-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:12px 0 0}
+.btn-copy{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--accent);background:transparent;color:var(--text);font-family:var(--font-body);font-size:0.88rem;font-weight:600;cursor:pointer}
+.btn-copy:hover{background:rgba(34,211,238,0.12)}
+.pub-status{font-size:0.84rem;color:var(--muted)}
+
+.xp-timeline{list-style:none;margin:0;padding:0;position:relative}
+.xp-timeline::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:2px;background:rgba(56,189,248,0.35);border-radius:2px}
+.xp-item{position:relative;padding:0 0 26px 30px}
+.xp-item:last-child{padding-bottom:0}
+.xp-item::before{content:"";position:absolute;left:0;top:6px;width:12px;height:12px;border-radius:999px;background:var(--muted)}
+.xp-item.is-current::before{background:var(--accent);box-shadow:0 0 0 3px rgba(34,211,238,0.25)}
+.xp-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 16px;margin-bottom:8px}
+.xp-head h3{margin:0;font-size:1.12rem;font-weight:650}
+.xp-org{color:var(--muted);font-weight:500}
+.xp-when{margin:0;font-family:var(--font-mono);font-size:0.78rem;color:var(--muted);white-space:nowrap}
+.xp-current{color:var(--accent)}
+.xp-tags{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.xp-tags li{font-family:var(--font-mono);font-size:0.74rem;color:var(--muted);border:1px solid var(--border);border-radius:6px;padding:3px 8px}
+.xp-early{margin-top:22px;padding-top:18px;border-top:1px solid var(--border)}
+.xp-early-title{margin:0 0 2px;font-family:var(--font-mono);font-size:0.75rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--accent)}
+.xp-early-note{margin:0 0 10px;font-size:0.84rem;color:var(--muted)}
+.xp-early ul{list-style:none;margin:0;padding:0}
+.xp-early li{padding:8px 0;border-top:1px dashed var(--border)}
+.xp-early li:first-child{border-top:0}
+.xp-early-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+.xp-early-head .xp-when{margin-left:auto}
+.xp-early li p{margin:2px 0 0;font-size:0.88rem;color:var(--muted)}
+
+.study-when{margin-top:2px;font-family:var(--font-mono);font-size:0.78rem;color:var(--muted)}
+.timeline-title strong{font-weight:600}
+.course-group + .course-group{margin-top:16px;padding-top:14px;border-top:1px solid var(--border)}
+.course-issuer{margin:0 0 6px;font-family:var(--font-mono);font-size:0.75rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--accent)}
+.courses{list-style:none;margin:0;padding:0}
+.courses li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:7px 0}
+.course-name{font-size:0.95rem}
+.course-when{font-family:var(--font-mono);font-size:0.76rem;color:var(--muted);white-space:nowrap}
+
+.agenda{list-style:none;margin:0;padding:0}
+.agenda li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:18px;padding:14px 0;border-bottom:1px solid var(--border)}
+.agenda li:first-child{padding-top:0}
+.agenda li:last-child{border-bottom:0;padding-bottom:0}
+.agenda-when{margin:2px 0 0;font-family:var(--font-mono);font-size:0.78rem;color:var(--muted)}
+.agenda h3{margin:0 0 6px;font-size:1.05rem;font-weight:600}
+.agenda-kind{display:inline-block;margin:0 0 8px;font-family:var(--font-mono);font-size:0.72rem;color:var(--accent);border:1px solid rgba(34,211,238,0.35);border-radius:6px;padding:2px 8px}
+.agenda-link{font-weight:600}
+@media (max-width:900px){
+  .publication-card{grid-template-columns:1fr}
+  .agenda li{grid-template-columns:1fr;gap:4px}
 }

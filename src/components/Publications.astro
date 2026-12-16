@@ -6,36 +6,64 @@ interface Props {
   t: Dict;
 }
 const { t } = Astro.props;
+const p = t.publications;
 ---
 
 <section id="publicaciones" class="section" aria-labelledby="publicaciones-title">
   <div class="container">
-    <h2 id="publicaciones-title">{t.publications.title}</h2>
+    <div class="cat-head">
+      <h2 id="publicaciones-title">{p.title}</h2>
+      <p class="cat-meta">{p.meta}</p>
+    </div>
 
     <div class="grid publications-grid">
       {
-        t.publications.items.map((pub) => (
-          <article class="card publication-card publication-card--vertical">
+        p.items.map((item) => (
+          <article class="card publication-card">
             <div class="publication-media">
-              <img src={pubImage.src} alt={pub.imageAlt} width={pubImage.width} height={pubImage.height} loading="lazy" decoding="async" />
+              <img src={pubImage.src} alt={item.imageAlt} width={pubImage.width} height={pubImage.height} loading="lazy" decoding="async" />
             </div>
 
             <div class="publication-body">
-              <h3>{pub.title}</h3>
-              <p class="muted">{pub.desc}</p>
+              <p class="publication-venue">{p.venue}</p>
+              <h3>
+                <a href={item.articleHref} target="_blank" rel="noopener noreferrer">
+                  {item.title}
+                </a>
+              </h3>
+              <p class="muted">{item.desc}</p>
+              <p class="publication-doi">
+                <span class="doi-label">DOI</span>{' '}
+                <a href={item.doiHref} target="_blank" rel="noopener noreferrer">
+                  {item.doi}
+                </a>
+              </p>
               <p class="publication-links">
-                {pub.links.map((link, i) => (
-                  <>
-                    {i > 0 && (
-                      <>
-                        <span aria-hidden="true"> · </span>
-                      </>
-                    )}
-                    <a href={link.href} target="_blank" rel="noopener noreferrer">
-                      {link.label}
-                    </a>
-                  </>
-                ))}
+                <a href={item.articleHref} target="_blank" rel="noopener noreferrer">
+                  {item.links.article}
+                </a>
+                <span aria-hidden="true"> · </span>
+                <a href={item.scholarHref} target="_blank" rel="noopener noreferrer">
+                  {item.links.scholar}
+                </a>
+              </p>
+
+              <details class="pub-cite">
+                <summary>{item.bibtexSummary}</summary>
+                <pre id="bibtex" tabindex="0">{item.bibtex}</pre>
+              </details>
+
+              <p class="pub-cite-actions">
+                <button
+                  type="button"
+                  class="btn-copy"
+                  id="copy-cite"
+                  data-msg-copied={item.copied}
+                  data-msg-error={item.copyError}
+                >
+                  {item.copyLabel}
+                </button>
+                <span id="cite-status" class="pub-status" role="status" aria-live="polite"></span>
               </p>
             </div>
           </article>
@@ -44,3 +72,19 @@ const { t } = Astro.props;
     </div>
   </div>
 </section>
+
+<script>
+  const btn = document.getElementById('copy-cite') as HTMLButtonElement | null;
+  const status = document.getElementById('cite-status');
+  const pre = document.getElementById('bibtex');
+  if (btn && pre) {
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(pre.textContent ?? '');
+        if (status) status.textContent = btn.dataset.msgCopied ?? '';
+      } catch {
+        if (status) status.textContent = btn.dataset.msgError ?? '';
+      }
+    });
+  }
+</script>

@@ -5,26 +5,62 @@ interface Props {
   t: Dict;
 }
 const { t } = Astro.props;
+const e = t.experience;
 ---
 
 <section id="trayectoria" class="section" aria-labelledby="trayectoria-title">
   <div class="container">
-    <h2 id="trayectoria-title">{t.experience.title}</h2>
+    <div class="cat-head">
+      <h2 id="trayectoria-title">{e.title}</h2>
+      <p class="cat-meta">{e.meta}</p>
+    </div>
 
-    <div class="grid two-col">
-      {
-        t.experience.items.map((job) => (
-          <article class="card">
-            <h3>{job.role}</h3>
-            <p class="muted">{job.when}</p>
-            <ul class="list">
-              {job.bullets.map((bullet) => (
-                <li>{bullet}</li>
-              ))}
-            </ul>
-          </article>
-        ))
-      }
+    <div class="card">
+      <ol class="xp-timeline">
+        {
+          e.items.map((job) => (
+            <li class:list={['xp-item', { 'is-current': job.current }]}>
+              <div class="xp-head">
+                <h3>
+                  {job.role} <span class="xp-org">· {job.org}</span>
+                </h3>
+                <p class="xp-when">
+                  {job.when}
+                  {job.current && <span class="xp-current"> · {e.current}</span>}
+                </p>
+              </div>
+              <ul class="xp-tags">
+                {job.tags.map((tag) => (
+                  <li>{tag}</li>
+                ))}
+              </ul>
+              <ul class="list">
+                {job.bullets.map((bullet) => (
+                  <li>{bullet}</li>
+                ))}
+              </ul>
+            </li>
+          ))
+        }
+      </ol>
+
+      <section class="xp-early" aria-label={e.earlyTitle}>
+        <h3 class="xp-early-title">{e.earlyTitle}</h3>
+        <p class="xp-early-note">{e.earlyNote}</p>
+        <ul>
+          {
+            e.early.map((job) => (
+              <li>
+                <div class="xp-early-head">
+                  <strong>{job.role}</strong> <span class="xp-org">· {job.org}</span>
+                  <span class="xp-when">{job.when}</span>
+                </div>
+                <p>{job.note}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
     </div>
   </div>
 </section>
