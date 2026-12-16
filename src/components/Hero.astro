@@ -1,11 +1,11 @@
 ---
 import type { Dict } from '../i18n/es';
+import Graph from './Graph.astro';
 
 interface Props {
   t: Dict;
 }
 const { t } = Astro.props;
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <section class="hero" id="inicio" aria-labelledby="hero-title">
@@ -51,15 +51,6 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       </div>
     </div>
 
-    <div class="hero-image">
-      <img
-        src={`${base}/avatar.webp`}
-        alt={t.hero.avatarAlt}
-        width="320"
-        height="320"
-        fetchpriority="high"
-        decoding="async"
-      />
-    </div>
+    <Graph t={t} />
   </div>
 </section>

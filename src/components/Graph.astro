@@ -1,0 +1,84 @@
+---
+import type { Dict } from '../i18n/es';
+import { graphNodes, graphLinks } from '../data/graph';
+
+interface Props {
+  t: Dict;
+}
+const { t } = Astro.props;
+const g = t.graph;
+const lang = t.lang as 'es' | 'en';
+
+const weights = { person: 14, project: 8, pub: 7, org: 6, skill: 3.5 };
+const nodes = graphNodes.map((n) => ({ id: n.id, type: n.type, label: n.label[lang], desc: n.desc[lang], href: n.href }));
+const links = graphLinks.map(([from, to, pred]) => ({ source: from, target: to, pred: pred[lang] }));
+const byId = Object.fromEntries(nodes.map((n) => [n.id, n]));
+const payload = { nodes, links, weights, types: g.types, goSection: g.goSection };
+
+// Escape "<" so the JSON payload can never terminate its script tag.
+const payloadJson = JSON.stringify(payload).replace(/</g, '\\u003c');
+
+const filterDots: Record<string, string> = { project: '#22d3ee', pub: '#e6eef3', org: '#a7f3d0', skill: '#a8b3bf' };
+const filters = [
+  { key: '', label: g.filters.all },
+  { key: 'project', label: g.filters.project },
+  { key: 'pub', label: g.filters.pub },
+  { key: 'org', label: g.filters.org },
+  { key: 'skill', label: g.filters.skill },
+];
+---
+
+<figure class="kg-wrap" aria-label={g.ariaLabel}>
+  <div
+    class="kg-canvas"
+    id="kg-graph"
+    role="img"
+    aria-label={g.ariaLabel}
+    data-msg-unavailable={g.unavailable}
+  >
+  </div>
+
+  <div class="kg-filters" role="group" aria-label={g.filtersLabel}>
+    {
+      filters.map((f, i) => (
+        <button type="button" data-kg-filter={f.key} aria-pressed={i === 0 ? 'true' : 'false'}>
+          {f.key && <span class="kg-dot" style={`background:${filterDots[f.key]}`} aria-hidden="true" />}
+          {f.label}
+        </button>
+      ))
+    }
+  </div>
+
+  <p class="kg-hint" id="kg-hint">{g.hint}</p>
+
+  <aside class="kg-panel" id="kg-panel" hidden aria-live="polite">
+    <button type="button" class="kg-close" id="kg-close" aria-label={g.closePanel}>×</button>
+    <p class="kg-type" id="kg-type"></p>
+    <p class="kg-title" id="kg-title"></p>
+    <p id="kg-desc"></p>
+    <ul id="kg-rel"></ul>
+    <a id="kg-link" href="#proyectos" hidden></a>
+  </aside>
+
+  <figcaption>
+    <details class="kg-text">
+      <summary>{g.fallbackSummary}</summary>
+      <ul aria-label={g.listLabel}>
+        {
+          graphLinks.map(([from, to, pred]) => (
+            <li>
+              {byId[from].label} — {pred[lang]} — {byId[to].label}
+            </li>
+          ))
+        }
+      </ul>
+    </details>
+  </figcaption>
+
+  <script type="application/json" id="kg-data" set:html={payloadJson} />
+</figure>
+
+<script>
+  import { initKnowledgeGraph } from '../scripts/graph';
+  initKnowledgeGraph();
+</script>

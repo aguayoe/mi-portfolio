@@ -166,7 +166,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 }
 
 .hero{padding:64px 0 36px}
-.hero-inner{display:grid;grid-template-columns:1fr 320px;gap:34px;align-items:start;}
+.hero-inner{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:34px;align-items:center;}
 .hero-text h1{margin:0 0 12px 0;font-size: clamp(2.2rem, 5vw, 3.3rem);line-height: 1.08;letter-spacing: -0.025em;font-weight: 650;}
 .lead{margin: 0 0 10px 0;font-size: 1.06rem;}
 .muted{color:var(--muted)}
@@ -335,3 +335,31 @@ table.catalog td a{font-family:var(--font-mono);font-size:0.82rem;overflow-wrap:
 .timeline-item .muted,
 .publication-links,
 .list .muted{font-family: var(--font-mono);font-size: 0.82rem}
+
+/* Step 4: knowledge graph in the hero (design 03, lazy three.js / 3d-force-graph) */
+.kg-wrap{position:relative;margin:0;min-width:0}
+.kg-canvas{position:relative;height:min(520px,60vh);min-height:360px;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:radial-gradient(circle at 50% 45%, rgba(34,211,238,0.08), transparent 65%);cursor:grab}
+.kg-canvas canvas{display:block}
+.kg-canvas[data-unavailable="true"]{display:none}
+.kg-filters{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.kg-filters button{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--border);background:transparent;color:var(--muted);font-family:var(--font-body);font-size:0.82rem;font-weight:500;cursor:pointer}
+.kg-filters button[aria-pressed="true"]{color:var(--text);border-color:var(--text)}
+.kg-dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.kg-hint{margin:10px 0 0;font-size:0.82rem;color:var(--muted)}
+.kg-panel{position:absolute;right:12px;bottom:12px;width:min(300px,calc(100% - 24px));background:rgba(7,15,28,0.92);border:1px solid var(--border);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow);backdrop-filter:blur(6px)}
+.kg-panel[hidden]{display:none}
+.kg-panel .kg-close{position:absolute;top:6px;right:6px;width:36px;height:36px;border:0;background:none;color:var(--muted);font-size:1.2rem;cursor:pointer;border-radius:10px}
+.kg-panel .kg-type{margin:0;font-family:var(--font-mono);font-size:0.7rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--accent)}
+.kg-panel .kg-title{margin:4px 0 6px;font-weight:650;font-size:1.05rem;line-height:1.25}
+.kg-panel #kg-desc{margin:0 0 10px;color:var(--muted);font-size:0.88rem}
+.kg-panel ul{list-style:none;margin:0 0 10px;padding:0;font-size:0.82rem;color:var(--muted);max-height:110px;overflow:auto}
+.kg-panel li{padding:3px 0}
+.kg-panel a{font-size:0.86rem;font-weight:600}
+.kg-text{margin-top:10px;font-size:0.86rem;color:var(--muted)}
+.kg-text summary{cursor:pointer;color:var(--text);min-height:32px;display:inline-flex;align-items:center}
+.kg-text ul{list-style:none;margin:8px 0 0;padding:0;columns:2;column-gap:24px;font-family:var(--font-mono);font-size:0.74rem;line-height:1.6}
+.kg-text li{break-inside:avoid;margin-bottom:4px}
+@media (max-width:900px){
+  .kg-canvas{height:420px;min-height:320px}
+  .kg-text ul{columns:1}
+}
