@@ -91,7 +91,7 @@ export const es = {
     meta: '2 etapas · 4 posiciones',
     current: 'actual',
     earlyTitle: 'Etapa inicial · 2018',
-    earlyNote: 'Prácticas y primeros pasos en laboratorio',
+    earlyNote: 'Primeras experiencias en laboratorio',
     items: [
       {
         role: 'Técnico I+D',

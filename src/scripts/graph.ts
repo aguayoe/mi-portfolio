@@ -95,10 +95,11 @@ export function initKnowledgeGraph(): void {
     const dimmed = !!(focusNode() || filter);
     graph.nodeColor((n: KNode) => (matches(n) ? COLORS[n.type] : rgba(COLORS[n.type], 0.22)));
     graph.linkColor((l: KLink) => {
-      if (!dimmed) return 'rgba(203,213,225,0.85)';
-      return linkActive(l) ? '#22d3ee' : 'rgba(203,213,225,0.22)';
+      if (!dimmed) return '#cbd5e1';
+      return linkActive(l) ? '#22d3ee' : 'rgba(148,163,184,0.45)';
     });
-    graph.linkWidth((l: KLink) => (dimmed ? (linkActive(l) ? 1.6 : 0.5) : 1));
+    // Width > 0 renders cylinders: radius = width/2 in world units (node radius is ~8.5-12.6).
+    graph.linkWidth((l: KLink) => (dimmed ? (linkActive(l) ? 3.5 : 1.2) : 2));
   }
 
   function relationsOf(n: KNode) {
@@ -207,8 +208,9 @@ export function initKnowledgeGraph(): void {
           .nodeOpacity(1)
           .nodeLabel((n: KNode) => n.label)
           .nodeColor((n: KNode) => (matches(n) ? COLORS[n.type] : rgba(COLORS[n.type], 0.22)))
-          .linkColor(() => 'rgba(203,213,225,0.85)')
-          .linkWidth(() => 1)
+          .linkColor(() => '#cbd5e1')
+          .linkWidth(() => 2)
+          .linkOpacity(1)
           .linkResolution(6)
           .enableNodeDrag(false)
           .warmupTicks(reduced ? 80 : 40)

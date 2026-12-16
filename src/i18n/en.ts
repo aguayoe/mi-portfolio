@@ -93,7 +93,7 @@ export const en: Dict = {
     meta: '2 stages · 4 positions',
     current: 'present',
     earlyTitle: 'Early stage · 2018',
-    earlyNote: 'Internships and first steps in the lab',
+    earlyNote: 'Early lab experience',
     items: [
       {
         role: 'R&D Technician',
