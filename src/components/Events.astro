@@ -22,18 +22,38 @@ const ev = t.events;
             <li>
               <p class="agenda-when">{item.when}</p>
               <div>
-                <h3>{item.name}</h3>
                 <p class="agenda-kind">{item.kind}</p>
-                {item.link && (
-                  <a class="agenda-link" href={item.link.href} target="_blank" rel="noopener noreferrer">
-                    {item.link.label}
-                  </a>
+                <h3>{item.event}</h3>
+                {item.title && <p class="agenda-title">«{item.title}»</p>}
+                {item.note && <p class="agenda-note">{item.note}</p>}
+                {item.links.length > 0 && (
+                  <p class="agenda-links">
+                    {item.links.map((link) => (
+                      <a class="agenda-link" href={link.href} target="_blank" rel="noopener noreferrer">
+                        {link.label} ↗
+                      </a>
+                    ))}
+                  </p>
                 )}
               </div>
             </li>
           ))
         }
       </ul>
+
+      <section class="agenda-outreach" aria-labelledby="outreach-title">
+        <h3 id="outreach-title" class="xp-early-title">{ev.outreachTitle}</h3>
+        <ul class="agenda">
+          <li>
+            <p class="agenda-when">{ev.outreach.when}</p>
+            <div>
+              <p class="agenda-kind">{ev.outreach.kind}</p>
+              <h3>{ev.outreach.title}</h3>
+              <p class="agenda-note">{ev.outreach.note}</p>
+            </div>
+          </li>
+        </ul>
+      </section>
     </div>
   </div>
 </section>

@@ -70,6 +70,23 @@ const p = t.publications;
         ))
       }
     </div>
+
+    <div class="card pub-review">
+      <h3 class="xp-early-title">{p.inReviewTitle}</h3>
+      <ul class="pub-review-list">
+        {
+          p.inReview.map((item) => (
+            <li>
+              <div>
+                <strong>{item.title}</strong>
+                <span class="pub-review-venue">{item.venue}</span>
+              </div>
+              <span class="agenda-kind">{item.status}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
   </div>
 </section>
 
