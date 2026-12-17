@@ -21,3 +21,7 @@ dist/
 .astro/
 .atl/
 
+
+# Local-only working material (mockups and task notes)
+design/
+odd/
