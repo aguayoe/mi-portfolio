@@ -189,7 +189,7 @@ export const es = {
           { name: "Bootcamp Data & IA Aplicada a la Investigación", issuer: "UpgradeHub", when: "oct. 2026 – mar. 2027", ongoing: true },
           { name: "Escuela de Verano del CSIC: IA y Conocimiento Abierto", issuer: "CSIC", when: "jun. 2026", ongoing: false },
           { name: "Generative AI Essentials on AWS", issuer: "AWS", when: "may. 2026", ongoing: false },
-          { name: "Escuela de Invierno Momentum — Ciencia de Datos & IA", issuer: "CSIC", when: "ene. 2026", ongoing: false },
+          { name: "Escuela de Invierno del CSIC: Ciencia de Datos & IA", issuer: "CSIC", when: "ene. 2026", ongoing: false },
         ],
       },
       {
