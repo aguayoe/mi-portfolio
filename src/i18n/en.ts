@@ -15,7 +15,7 @@ export const en: Dict = {
   menuOpen: 'Open menu',
   nav: { about: 'About me', projects: 'Projects', publications: 'Publications', experience: 'Experience', education: 'Education', contact: 'Contact' },
   hero: {
-    title: "Hi, I'm Elena Aguayo",
+    title: "Hi, I'm Elena Aguayo!",
     lead: 'I work with data, open science and knowledge resources to build reproducible, useful solutions in scientific contexts (Digital Humanities, biodiversity and FAIR data).',
     ctaProjects: 'See projects',
     ctaPublications: 'See publications',
@@ -161,7 +161,7 @@ export const en: Dict = {
       },
       {
         role: 'Laboratory assistant',
-        org: 'Hospital Morales Meseguer',
+        org: 'Hospital General Universitario Morales Meseguer',
         when: 'Jul 2018 · Murcia',
         note: 'Support in recording and analysing samples across different laboratory areas.',
       },

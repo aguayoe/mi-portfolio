@@ -1,14 +1,19 @@
 <div align="center">
 
-# ¡Hey! Soy Elena Aguayo 👩🏻‍💻
+# Hey! I am Elena Aguayo 👩🏻‍💻
+### Personal portfolio · Astro · ES/EN · GitHub Pages
 
-Personal portfolio (static site) built with **HTML · CSS · JavaScript**, published with **GitHub Pages**.  
-Portfolio personal (sitio estático) hecho con **HTML · CSS · JavaScript** y publicado con **GitHub Pages**.
+Personal portfolio (static site) built with **Astro** in Spanish and English, and published with **GitHub Pages**.
 
 <p>
   <a href="https://aguayoe.github.io/mi-portfolio/" target="_blank">
     <img alt="Demo" src="https://img.shields.io/badge/🌐%20Demo-GitHub%20Pages-22d3ee?style=for-the-badge" />
   </a>
+</p>
+
+<p>
+  <img alt="Status" src="https://img.shields.io/badge/Status-Active-16a34a?style=for-the-badge" />
+  <img alt="Type" src="https://img.shields.io/badge/Type-Static%20Site-111827?style=for-the-badge" />
 </p>
 
 <p>
@@ -33,72 +38,35 @@ Portfolio personal (sitio estático) hecho con **HTML · CSS · JavaScript** y p
 
 ---
 
-## About this repository (EN)
-This repository contains my personal portfolio website: projects, publications, professional experience, education, and contact.
-It’s intentionally kept **framework-free** to be fast, simple, and easy to maintain.
+## What's inside
+- Static portfolio site built with **Astro** (no client framework): Spanish at `/`, English at `/en/`
+- Interactive knowledge graph of projects, publications, institutions and skills (lightweight canvas, no three.js)
+- Projects catalogue, publications with BibTeX, timeline of talks and posters, courses grouped by theme
+- Structured data (JSON-LD, schema.org) and Google Scholar citation metadata
+- Deployment with **GitHub Pages** through GitHub Actions
 
-### Live demo
-- `https://aguayoe.github.io/mi-portfolio/`
+## Structure
+- `src/pages/` — `index.astro` (ES) and `en/index.astro` (EN)
+- `src/components/` — page sections; `src/layouts/Layout.astro` — `<head>`, metadata and JSON-LD
+- `src/i18n/` — all bilingual content (`es.ts`, `en.ts`)
+- `src/data/` — knowledge graph and JSON-LD data
+- `src/scripts/` — graph renderer and site scripts
+- `src/styles/global.css` — design tokens and styles
+- `src/assets/` — self-hosted fonts (Inter, JetBrains Mono · OFL) and images
+- `public/` — avatar (stable URL for Open Graph and JSON-LD)
+- `design/` — design mockups
 
-### What you’ll find on the website
-- About me + skills 
-- Projects (CCHS-CSIC, RAG for archaeology, FAIRification for germplasm databases)
-- Publications 
-- Professional experience
-- Education (degrees) + courses/certifications
-- Conferences & workshops
-- Contact (form with `mailto:` fallback)
+## How to view the site
+- Demo: `https://aguayoe.github.io/mi-portfolio/`
 
----
-
-## Sobre este repositorio (ES)
-Este repositorio contiene mi web de portfolio: proyectos, publicaciones, trayectoria profesional, formación y contacto.
-Está hecho como sitio **estático y sin frameworks** para mantenerlo rápido, simple y fácil de actualizar.
-
-### Demo
-- `https://aguayoe.github.io/mi-portfolio/`
-
-### Qué encontrarás en la web
-- Sobre mí + competencias
-- Proyectos (CCHS-CSIC, RAG para arqueología, FAIRificación de bases de germoplasma)
-- Publicaciones 
-- Trayectoria profesional
-- Formación (estudios) + cursos/certificaciones
-- Congresos y workshops
-- Contacto (formulario con fallback `mailto:`)
-
----
-
-## Skills / Competencias (tags)
-**Data / Knowledge / Research**
-- `FAIR data`, `Interoperability`, `Ontologies`, `Semantic modeling`, `ETL`, `Open science`
-
-**Programming**
-- `Python`, `R`, `SQL`, `Bash`
-
----
-
-## Run locally / Desarrollo local
-
-Sitio construido con **Astro** (sitio estático, dos idiomas: ES en `/` y EN en `/en/`).
-Built with **Astro** (static site, two locales: ES at `/` and EN at `/en/`).
-
+## Run locally
 ```bash
 npm install
 npm run dev       # http://localhost:4321/mi-portfolio/
-npm run build     # genera dist/
-npm run preview   # sirve dist/ en la misma ruta base
+npm run build     # generates dist/
+npm run preview   # serves dist/ under the same base path
 ```
 
-### Estructura / Structure
-- `src/pages/index.astro` (ES) y `src/pages/en/index.astro` (EN)
-- `src/components/` secciones de la página; `src/layouts/Layout.astro` cabecera `<head>`, metadatos y JSON-LD
-- `src/i18n/es.ts` y `src/i18n/en.ts` todo el contenido bilingüe
-- `src/styles/global.css` tokens de diseño y estilos
-- `src/assets/` fuentes autoalojadas (Inter y JetBrains Mono, OFL) e imágenes
-- `public/` avatar.webp (URL estable para Open Graph y JSON-LD)
-
-### Despliegue / Deployment
-GitHub Actions (`.github/workflows/deploy.yml`) construye y publica `dist/` en GitHub Pages.
-En **Settings → Pages → Source**, elige **GitHub Actions** (sustituye al despliegue desde rama).
-URL final: `https://aguayoe.github.io/mi-portfolio/` (no cambia).
+## Deployment
+`.github/workflows/deploy.yml` builds the site and publishes `dist/` to GitHub Pages on every push to `main`.
+In **Settings → Pages → Build and deployment → Source**, select **GitHub Actions**.

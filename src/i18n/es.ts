@@ -13,7 +13,7 @@ export const es = {
   menuOpen: 'Abrir menú',
   nav: { about: 'Sobre mí', projects: 'Proyectos', publications: 'Publicaciones', experience: 'Trayectoria', education: 'Formación', contact: 'Contacto' },
   hero: {
-    title: 'Hola, soy Elena Aguayo',
+    title: '¡Hola, soy Elena Aguayo!',
     lead: 'Trabajo con datos, ciencia abierta y recursos de conocimiento para construir soluciones reproducibles y útiles en contextos científicos (Humanidades Digitales, biodiversidad y datos FAIR).',
     ctaProjects: 'Ver proyectos',
     ctaPublications: 'Ver publicaciones',
@@ -159,7 +159,7 @@ export const es = {
       },
       {
         role: 'Ayudante de laboratorio',
-        org: 'Hospital Morales Meseguer',
+        org: 'Hospital General Universitario Morales Meseguer',
         when: 'jul. 2018 · Murcia',
         note: 'Apoyo en registro y análisis de muestras en distintas áreas del laboratorio.',
       },
