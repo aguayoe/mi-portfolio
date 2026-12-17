@@ -49,9 +49,12 @@ export const es = {
     regionLabel: 'Catálogo de proyectos',
     columns: { project: 'Proyecto', org: 'Institución', tech: 'Tecnologías', resource: 'Recurso' },
     repoLabel: 'repositorio ↗',
+    partOf: 'Parte de',
+    includes: 'Incluye',
     items: [
       {
         name: 'Plataforma de Conocimiento Abierto',
+        parent: null,
         desc: 'Transformación de recursos de Humanidades Digitales hacia una plataforma de conocimiento abierto, con foco en interoperabilidad, gobernanza y reutilización.',
         org: 'CCHS-CSIC',
         tech: 'SQL · Bash · Interoperabilidad',
@@ -60,6 +63,7 @@ export const es = {
       },
       {
         name: 'Ontología del objeto arqueológico',
+        parent: 0,
         desc: 'Generación de una ontología OWL del objeto arqueológico guiada por LLMs a partir de preguntas de competencia, alineada con CIDOC-CRM/CRMarchaeo, PROV-O, GeoSPARQL y OWL-Time.',
         org: 'CCHS-CSIC',
         tech: 'OWL · RDF · CIDOC-CRM · LLMs',
@@ -68,14 +72,16 @@ export const es = {
       },
       {
         name: 'Sistema RAG arqueológico',
+        parent: 0,
         desc: 'Diseño, implementación y evaluación de un sistema RAG sobre IDEArq con 525 PDFs, indexación vectorial y evaluación con RAGAs.',
-        org: 'IDEArq',
+        org: 'CCHS-CSIC',
         tech: 'Weaviate · LangChain · LangGraph · RAGAs',
         url: 'https://github.com/aguayoe/RAG',
         urlLabel: 'repositorio ↗',
       },
       {
         name: 'FAIRificación de germoplasma',
+        parent: null,
         desc: 'Mapeo a ontologías, transformación a RDF con YARRRML y publicación de metadatos para el Banco de Germoplasma César Gómez-Campo (BGV-UPM).',
         org: 'BGV-UPM',
         tech: 'RDF · YARRRML · Ontologías',

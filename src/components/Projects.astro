@@ -5,6 +5,9 @@ interface Props {
   t: Dict;
 }
 const { t } = Astro.props;
+
+const items = t.projects.items;
+const childrenOf = (i: number) => items.map((it, j) => ({ it, j })).filter(({ it }) => it.parent === i);
 ---
 
 <section id="proyectos" class="section" aria-labelledby="proyectos-title">
@@ -26,29 +29,55 @@ const { t } = Astro.props;
         </thead>
         <tbody>
           {
-            t.projects.items.map((item) => (
-              <tr>
-                <td>
-                  <span class="name">{item.name}</span>
-                  <span class="desc">{item.desc}</span>
-                </td>
-                <td>{item.org}</td>
-                <td class="tech">{item.tech}</td>
-                <td>
-                  {item.url ? (
-                    <a href={item.url} target="_blank" rel="noopener noreferrer">
-                      {item.urlLabel || t.projects.repoLabel}
-                    </a>
-                  ) : (
-                    '—'
-                  )}
-                </td>
-              </tr>
-            ))
+            items.map((item, i) => {
+              const kids = childrenOf(i);
+              const isChild = item.parent !== null;
+              const nextIsSibling = isChild && items[i + 1]?.parent === item.parent;
+              const parentName = isChild ? items[item.parent as number].name : '';
+              return (
+                <tr id={`proy-${i}`} class:list={['proj-row', { 'is-child': isChild, 'is-branch-last': !nextIsSibling && isChild }]}>
+                  <td class="proj-cell">
+                    {isChild && (
+                      <a class="proj-partof" href={`#proy-${item.parent}`}>
+                        <svg viewBox="0 0 16 16" aria-hidden="true">
+                          <path d="M3 1v7a3 3 0 0 0 3 3h7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                          <path d="M10.5 8.5 14 11l-3.5 2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        <span>
+                          {t.projects.partOf} <b>{parentName}</b>
+                        </span>
+                      </a>
+                    )}
+                    <span class="name">{item.name}</span>
+                    <span class="desc">{item.desc}</span>
+                    {kids.length > 0 && (
+                      <p class="proj-includes">
+                        <span class="proj-includes-label">{t.projects.includes}</span>
+                        {kids.map(({ it, j }) => (
+                          <a href={`#proy-${j}`}>
+                            {it.name}
+                          </a>
+                        ))}
+                      </p>
+                    )}
+                  </td>
+                  <td>{item.org}</td>
+                  <td class="tech">{item.tech}</td>
+                  <td>
+                    {item.url ? (
+                      <a href={item.url} target="_blank" rel="noopener noreferrer">
+                        {item.urlLabel || t.projects.repoLabel}
+                      </a>
+                    ) : (
+                      '—'
+                    )}
+                  </td>
+                </tr>
+              );
+            })
           }
         </tbody>
       </table>
     </div>
   </div>
 </section>
-

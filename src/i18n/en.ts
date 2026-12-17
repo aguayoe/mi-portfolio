@@ -51,9 +51,12 @@ export const en: Dict = {
     regionLabel: 'Project catalogue',
     columns: { project: 'Project', org: 'Institution', tech: 'Technologies', resource: 'Resource' },
     repoLabel: 'repository ↗',
+    partOf: 'Part of',
+    includes: 'Includes',
     items: [
       {
         name: 'Open Knowledge Platform',
+        parent: null,
         desc: 'Transforming Digital Humanities resources into an open knowledge platform focused on interoperability, governance and reuse.',
         org: 'CCHS-CSIC',
         tech: 'SQL · Bash · Interoperability',
@@ -62,6 +65,7 @@ export const en: Dict = {
       },
       {
         name: 'Archaeological object ontology',
+        parent: 0,
         desc: 'LLM-guided generation of an OWL ontology of the archaeological object from competency questions, aligned with CIDOC-CRM/CRMarchaeo, PROV-O, GeoSPARQL and OWL-Time.',
         org: 'CCHS-CSIC',
         tech: 'OWL · RDF · CIDOC-CRM · LLMs',
@@ -70,14 +74,16 @@ export const en: Dict = {
       },
       {
         name: 'Archaeological RAG system',
+        parent: 0,
         desc: 'Design, implementation and evaluation of a RAG system over IDEArq: 525 PDFs, vector indexing and evaluation with RAGAs.',
-        org: 'IDEArq',
+        org: 'CCHS-CSIC',
         tech: 'Weaviate · LangChain · LangGraph · RAGAs',
         url: 'https://github.com/aguayoe/RAG',
         urlLabel: 'repository ↗',
       },
       {
         name: 'Germplasm FAIRification',
+        parent: null,
         desc: 'Mapping to ontologies, RDF transformation with YARRRML and metadata publication for the César Gómez-Campo Germplasm Bank (BGV-UPM).',
         org: 'BGV-UPM',
         tech: 'RDF · YARRRML · Ontologies',

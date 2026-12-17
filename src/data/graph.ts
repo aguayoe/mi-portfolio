@@ -67,6 +67,8 @@ export const graphLinks: LinkTuple[] = [
   ['p-plat', 'sql', { es: 'usa', en: 'uses' }],
   ['p-plat', 'bash', { es: 'usa', en: 'uses' }],
   ['p-plat', 'interop', { es: 'aplica', en: 'applies' }],
+  ['p-plat', 'p-onto', { es: 'incluye', en: 'includes' }],
+  ['p-plat', 'p-rag', { es: 'incluye', en: 'includes' }],
   ['p-rag', 'idearq', { es: 'usa datos de', en: 'uses data from' }],
   ['p-rag', 'weaviate', { es: 'usa', en: 'uses' }],
   ['p-rag', 'langchain', { es: 'usa', en: 'uses' }],
