@@ -489,13 +489,13 @@ table.catalog td a{font-family:var(--font-mono);font-size:0.82rem;overflow-wrap:
 
 /* About: text card + FAIR layers stack (CSS 3D) */
 .about-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;align-items:stretch}
-.stack-viz{position:relative;margin:0;align-self:start;display:flex;flex-direction:column;border-radius:var(--radius);border:1px solid var(--border);overflow:hidden;
+.stack-viz{position:relative;margin:0;display:flex;flex-direction:column;justify-content:center;border-radius:var(--radius);border:1px solid var(--border);overflow:hidden;
   background:radial-gradient(circle at 50% 40%,rgba(34,211,238,0.10),transparent 65%),rgba(255,255,255,0.02)}
 .stack-toggle{position:absolute;left:16px;top:14px;z-index:2;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--accent);background:rgba(7,15,28,0.6);color:var(--text);font:500 0.8rem var(--font-body);cursor:pointer}
 .stack-toggle:hover{background:rgba(34,211,238,0.12)}
-.stack-scene{display:grid;place-items:center;perspective:1100px;padding:72px 8px 10px;min-height:320px}
+.stack-scene{display:grid;place-items:center;perspective:1100px;padding:64px 8px 0;min-height:390px}
 .stack-viz{--tilt-x:0deg;--tilt-z:0deg;--open-shift:0px}
-.stack-inner{position:relative;width:200px;height:200px;transform-style:preserve-3d;transform:rotateX(calc(58deg + var(--tilt-x))) rotateZ(calc(-42deg + var(--tilt-z))) translateZ(var(--open-shift));transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.stack-inner{position:relative;width:230px;height:230px;transform-style:preserve-3d;transform:rotateX(calc(58deg + var(--tilt-x))) rotateZ(calc(-42deg + var(--tilt-z))) translateZ(var(--open-shift));transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .stack-layer{--lift:0px;position:absolute;inset:0;border-radius:18px;border:1px solid rgba(255,255,255,0.18);display:grid;place-items:center;transform:translateZ(calc(var(--z) + var(--lift)));transition:transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .3s,border-color .3s;cursor:default}
 .stack-layer.is-hover{--lift:22px;border-color:rgba(34,211,238,0.7);box-shadow:0 0 34px rgba(34,211,238,0.28)}
 .stack-layer span{position:absolute;left:12px;top:10px;font-family:var(--font-mono);font-size:0.68rem;color:var(--text)}
@@ -504,12 +504,12 @@ table.catalog td a{font-family:var(--font-mono);font-size:0.82rem;overflow-wrap:
 .stack-l2{background:linear-gradient(135deg,rgba(167,243,208,0.20),rgba(167,243,208,0.05));--z:12px}
 .stack-l3{background:linear-gradient(135deg,rgba(34,211,238,0.22),rgba(34,211,238,0.05));--z:24px}
 .stack-l4{background:linear-gradient(135deg,rgba(233,213,255,0.22),rgba(233,213,255,0.05));--z:36px}
-.stack-viz.is-open .stack-l2{--z:58px}
-.stack-viz.is-open .stack-l3{--z:116px}
-.stack-viz.is-open .stack-l4{--z:174px}
-.stack-viz.is-open{--open-shift:-78px}
+.stack-viz.is-open .stack-l2{--z:64px}
+.stack-viz.is-open .stack-l3{--z:128px}
+.stack-viz.is-open .stack-l4{--z:192px}
+.stack-viz.is-open{--open-shift:-86px}
 .stack-viz.is-open .stack-layer{box-shadow:0 0 30px rgba(34,211,238,0.10)}
-.stack-viz figcaption{padding:4px 16px 14px}
+.stack-viz figcaption{padding:20px 16px 18px}
 .stack-legend{list-style:none;margin:0 0 6px;padding:0;font-family:var(--font-mono);font-size:0.72rem;color:var(--muted);line-height:1.7}
 .stack-legend b{color:var(--text);font-weight:500}
 .stack-legend li{transition:color .2s}
@@ -535,3 +535,10 @@ table.catalog td a{font-family:var(--font-mono);font-size:0.82rem;overflow-wrap:
 .course-meta{font-family:var(--font-mono);font-size:0.74rem;color:var(--muted)}
 .course-ongoing{display:inline-block;margin-left:8px;font-family:var(--font-mono);font-size:0.68rem;color:var(--accent);border:1px solid rgba(34,211,238,0.4);border-radius:6px;padding:0 6px;vertical-align:2px}
 @media (max-width:900px){.degrees,.course-themes{grid-template-columns:1fr}}
+
+/* Graph play/pause (WCAG 2.2.2) */
+.kg-motion{position:absolute;top:10px;right:10px;z-index:2;display:inline-grid;place-items:center;width:36px;height:36px;padding:0;border-radius:999px;border:1px solid var(--border);background:rgba(7,15,28,0.72);color:var(--text);cursor:pointer}
+.kg-motion:hover{border-color:var(--accent);color:var(--accent)}
+.kg-motion:focus-visible{outline:none;box-shadow:var(--focus)}
+.kg-motion svg{width:14px;height:14px;fill:currentColor}
+.kg-motion[data-state="playing"] .kg-icon-play,.kg-motion[data-state="paused"] .kg-icon-pause{display:none}

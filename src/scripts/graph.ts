@@ -184,9 +184,20 @@ export function initKnowledgeGraph(): void {
   let lastY = 0;
   let visible = true;
   let rafId = 0;
-  let autoRot = true;
-  let targetRotY: number | null = null;
-  let targetRotX: number | null = null;
+  // Motion model: slow automatic turn; while the pointer is over the canvas the graph
+  // turns towards it (faster near the edges, still in the centre or over a node).
+  // With prefers-reduced-motion it starts paused; the play button opts in.
+  const AUTO_SPEED = 0.00016; // rad per ms, about 40 s per turn
+  const HOVER_SPEED = 0.0018; // rad per ms per unit of pointer offset
+  const TILT_RANGE = 0.8;
+  const DEAD_ZONE = 0.08;
+  const clampTilt = (v: number) => Math.max(-1.2, Math.min(1.2, v));
+  let motionOn = !reducedQuery.matches;
+  let pointerInside = false;
+  let pointerNX = 0;
+  let pointerNY = 0;
+  let velY = AUTO_SPEED;
+  let baseTilt = rotX;
 
   const label = (n: GNode) => n.short || n.label;
   const focusNode = () => selected || hover;
@@ -371,11 +382,12 @@ export function initKnowledgeGraph(): void {
     draw();
   }
 
-  const animated = () => !reducedQuery.matches;
+  const animated = () => motionOn;
 
   canvas.addEventListener('pointerdown', (e) => {
     dragging = true;
     moved = 0;
+    velY = 0;
     lastX = e.clientX;
     lastY = e.clientY;
     canvas.setPointerCapture(e.pointerId);
@@ -394,18 +406,17 @@ export function initKnowledgeGraph(): void {
     } else {
       hover = hit(e.clientX - rect.left, e.clientY - rect.top);
       canvas.style.cursor = hover ? 'pointer' : 'grab';
-      // While the pointer is over the canvas the graph stops spinning on its own and
-      // turns gently towards it (dead zone in the centre to avoid jitter).
-      const nx = (e.clientX - rect.left) / rect.width - 0.5;
-      const ny = (e.clientY - rect.top) / rect.height - 0.5;
-      autoRot = false;
-      targetRotY = rotY + (Math.abs(nx) > 0.06 ? nx * 0.9 : 0);
-      targetRotX = Math.max(-1.2, Math.min(1.2, rotX + (Math.abs(ny) > 0.06 ? ny * 0.6 : 0)));
+      // Remember where the pointer is; the animation loop turns the graph towards it.
+      pointerInside = true;
+      pointerNX = (e.clientX - rect.left) / rect.width - 0.5;
+      pointerNY = (e.clientY - rect.top) / rect.height - 0.5;
     }
     if (!animated()) draw();
   });
   canvas.addEventListener('pointerup', (e) => {
     dragging = false;
+    // Keep the tilt the user dragged to instead of drifting back.
+    if (moved >= 5) baseTilt = clampTilt(rotX - (pointerInside ? pointerNY * TILT_RANGE : 0));
     canvas.style.cursor = 'grab';
     if (moved < 5) {
       const rect = canvas.getBoundingClientRect();
@@ -415,17 +426,15 @@ export function initKnowledgeGraph(): void {
   });
   canvas.addEventListener('pointerleave', () => {
     hover = null;
-    autoRot = true;
-    targetRotY = null;
-    targetRotX = null;
+    pointerInside = false;
     if (!animated()) draw();
   });
   canvas.addEventListener('keydown', (e) => {
     const step: Record<string, () => void> = {
       ArrowLeft: () => (rotY -= 0.15),
       ArrowRight: () => (rotY += 0.15),
-      ArrowUp: () => (rotX = Math.max(-1.2, rotX - 0.12)),
-      ArrowDown: () => (rotX = Math.min(1.2, rotX + 0.12)),
+      ArrowUp: () => (baseTilt = rotX = clampTilt(rotX - 0.12)),
+      ArrowDown: () => (baseTilt = rotX = clampTilt(rotX + 0.12)),
       Escape: () => select(null),
     };
     const action = step[e.key];
@@ -447,6 +456,34 @@ export function initKnowledgeGraph(): void {
     canvas.focus();
   });
 
+  // Play/pause control (also the opt-in when the system asks to reduce motion).
+  const motionBtn = document.getElementById('kg-motion') as HTMLButtonElement | null;
+  const hintEl = document.getElementById('kg-hint');
+  const hintDefault = hintEl?.textContent ?? '';
+  function syncMotionUi(): void {
+    if (motionBtn) {
+      const label = (motionOn ? motionBtn.dataset.labelPause : motionBtn.dataset.labelPlay) ?? '';
+      motionBtn.dataset.state = motionOn ? 'playing' : 'paused';
+      motionBtn.setAttribute('aria-label', label);
+      motionBtn.title = label;
+    }
+    if (hintEl) {
+      hintEl.textContent = !motionOn && reducedQuery.matches ? (hintEl.dataset.reduced ?? hintDefault) : hintDefault;
+    }
+  }
+  motionBtn?.addEventListener('click', () => {
+    motionOn = !motionOn;
+    velY = 0;
+    syncMotionUi();
+    draw();
+  });
+  reducedQuery.addEventListener?.('change', () => {
+    motionOn = !reducedQuery.matches;
+    syncMotionUi();
+    draw();
+  });
+  syncMotionUi();
+
   if (typeof ResizeObserver !== 'undefined') {
     new ResizeObserver(() => {
       resize();
@@ -459,16 +496,22 @@ export function initKnowledgeGraph(): void {
     }).observe(canvas);
   }
 
-  function loop(): void {
-    if (visible && animated()) {
-      if (dragging) {
-        // rotation is driven by the pointer move handler
-      } else if (autoRot) {
-        if (!selected && !hover) rotY += 0.0022;
-        if (targetRotY !== null) targetRotY += 0.0022;
-      } else if (targetRotY !== null && targetRotX !== null) {
-        rotY += (targetRotY - rotY) * 0.06;
-        rotX += (targetRotX - rotX) * 0.06;
+  let lastFrame = performance.now();
+  function loop(now: number): void {
+    const dt = Math.min(64, Math.max(0, now - lastFrame));
+    lastFrame = now;
+    if (visible && motionOn) {
+      if (!dragging) {
+        let targetVel = selected ? 0 : AUTO_SPEED;
+        let targetTilt = baseTilt;
+        if (pointerInside) {
+          const offset = Math.abs(pointerNX) < DEAD_ZONE ? 0 : pointerNX - Math.sign(pointerNX) * DEAD_ZONE;
+          targetVel = hover ? 0 : offset * HOVER_SPEED;
+          targetTilt = clampTilt(baseTilt + pointerNY * TILT_RANGE);
+        }
+        velY += (targetVel - velY) * (1 - Math.exp(-dt / 220));
+        rotY += velY * dt;
+        rotX += (targetTilt - rotX) * (1 - Math.exp(-dt / 320));
       }
       draw();
     }
